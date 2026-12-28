@@ -691,4 +691,2562 @@
       margin-top: 22px;
     }
 
-    /* Print Area (QR
+    /* Print Area (QR Labels & Laporan) */
+    #printArea { display: none; }
+    @media print {
+      body { background: #fff !important; }
+      .app-shell, .loading-overlay, .toast-wrap, .modal-backdrop { display: none !important; }
+      #printArea {
+        display: block !important;
+        padding: 10mm;
+        background: #fff;
+      }
+      .print-qr-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6mm;
+      }
+      .print-qr-card {
+        border: 1.5pt solid #1e293b;
+        border-radius: 6px;
+        padding: 5mm 4mm;
+        text-align: center;
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+      .print-qr-card img { width: 34mm; height: 34mm; object-fit: contain; display: block; margin: 0 auto 2mm; }
+      .print-qr-name { font-size: 10pt; font-weight: 700; color: #000; }
+      .print-qr-code { font-size: 10pt; font-weight: 800; font-family: monospace; margin-top: 1mm; color: #000; }
+      .print-report h2 { margin: 0 0 4px; color: #000; font-size: 14pt; }
+      .print-report p { margin: 0 0 10px; font-size: 9pt; color: #334155; }
+      .print-report table { min-width: 0; font-size: 8.5pt; border: 0.75pt solid #334155; }
+      .print-report th, .print-report td { border: 0.5pt solid #64748b; padding: 4px 6px; }
+      .print-report th { background: #e2e8f0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+
+    /* Mobile Responsif */
+    @media (max-width: 860px) {
+      .admin-layout { grid-template-columns: 1fr; }
+      .admin-nav {
+        position: static;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+      }
+      .admin-session-bar { width: 100%; }
+      .admin-nav-btn { width: auto; flex: 1 1 46%; font-size: 0.82rem; padding: 8px 10px; margin-bottom: 0; }
+      .admin-nav-btn.logout { border-top: none; margin-top: 0; padding-top: 8px; border-radius: 10px; background: #fee2e2; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .home-grid { grid-template-columns: 1fr; gap: 12px; }
+      .home-btn { min-height: 112px; flex-direction: row; justify-content: flex-start; text-align: left; padding: 18px 20px; }
+      .home-icon { flex-shrink: 0; width: 52px; height: 52px; }
+      .form-grid, .form-grid-3, .filter-bar { grid-template-columns: 1fr; }
+      .col-span-2 { grid-column: span 1; }
+      .return-line { grid-template-columns: 1fr 1fr; }
+      .return-line button { grid-column: span 2; }
+      .kpi-grid { grid-template-columns: 1fr 1fr; }
+      .app-shell { padding: 10px 10px 32px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="app-shell">
+  <!-- HEADER IDENTITI PORTAL -->
+  <header class="brand-header" id="brandHeader">
+    <div class="brand-logo-wrap" id="brandLogoWrap">
+      <div class="brand-logo-placeholder" id="brandLogoFallback">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3z"/><path d="M9 12l2 2 4-4"/></svg>
+        <span>e-PJK</span>
+      </div>
+      <img id="brandLogoImg" class="hidden" alt="Logo Rasmi Sekolah">
+    </div>
+    <h1 class="brand-title" id="hdrTitle">e-PJK SMART INVENTORY 2027</h1>
+    <div class="brand-school" id="hdrSchool">SJK TAMIL KANGKAR PULAI</div>
+    <div class="brand-subtitle" id="hdrSubtitle">(SEKOLAH AMANAH DAN KLUSTER KECEMERLANGAN)</div>
+    <p class="brand-desc" id="hdrDesc">Sistem Pengambilan dan Pemulangan Alatan Pendidikan Jasmani</p>
+  </header>
+
+  <!-- AMARAN KONFIGURASI / SAMBUNGAN -->
+  <div id="configAlert" class="alert alert-err hidden"></div>
+
+  <!-- ===================== 1. HALAMAN UTAMA (4 BUTANG SAHAJA) ===================== -->
+  <main id="viewHome">
+    <div class="home-grid">
+      <button type="button" class="home-btn" id="btnNavLoan">
+        <span class="home-icon ic-loan">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M12 11v6"/><path d="m9 14 3 3 3-3"/></svg>
+        </span>
+        <span class="home-btn-label">PEMINJAMAN ALATAN</span>
+      </button>
+
+      <button type="button" class="home-btn" id="btnNavReturn">
+        <span class="home-icon ic-return">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 3"/></svg>
+        </span>
+        <span class="home-btn-label">PEMULANGAN ALATAN</span>
+      </button>
+
+      <button type="button" class="home-btn" id="btnNavStock">
+        <span class="home-icon ic-stock">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+        </span>
+        <span class="home-btn-label">SEMAK STOK ALATAN</span>
+      </button>
+
+      <button type="button" class="home-btn" id="btnNavAdmin">
+        <span class="home-icon ic-admin">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3z"/><circle cx="12" cy="11" r="2.2"/><path d="M9.5 16c.6-1.4 1.5-2 2.5-2s1.9.6 2.5 2"/></svg>
+        </span>
+        <span class="home-btn-label">AKSES KETUA PANITIA PJK</span>
+      </button>
+    </div>
+  </main>
+
+  <!-- ===================== 2. PEMINJAMAN ALATAN ===================== -->
+  <section id="viewLoan" class="hidden">
+    <div class="section-head">
+      <h2>Peminjaman Alatan</h2>
+      <button type="button" class="btn btn-outline btn-sm" data-go-home>← Kembali ke Laman Utama</button>
+    </div>
+
+    <div id="loanStatusBanner" class="hidden"></div>
+
+    <div class="card">
+      <h3 class="card-title">Maklumat Guru &amp; Kelas</h3>
+      <div class="form-grid">
+        <div class="field col-span-2">
+          <label for="loanTeacher">Nama Guru <span class="req">*</span></label>
+          <select id="loanTeacher" required>
+            <option value="">-- Pilih Nama Guru --</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="loanYear">Tahun <span class="req">*</span></label>
+          <select id="loanYear" required>
+            <option value="">-- Pilih Tahun --</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="loanClass">Kelas <span class="req">*</span></label>
+          <select id="loanClass" required disabled>
+            <option value="">-- Pilih Tahun dahulu --</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="loanDate">Tarikh Peminjaman <span class="req">*</span></label>
+          <input type="date" id="loanDate" required>
+        </div>
+
+        <div class="field">
+          <label for="loanTime">Masa Peminjaman <span class="req">*</span></label>
+          <input type="time" id="loanTime" required placeholder="Pilih atau isi masa">
+          <span class="hint">Sila pilih atau isi masa sendiri (tidak ditetapkan automatik).</span>
+        </div>
+
+        <div class="field col-span-2">
+          <label for="loanPurpose">Tujuan Peminjaman <span class="req">*</span></label>
+          <input type="text" id="loanPurpose" maxlength="160" placeholder="Contoh: PdPc Pendidikan Jasmani / Latihan Rumah Sukan">
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 class="card-title">Pilih Alatan (QR atau Dropdown)</h3>
+      <div id="scannerClosedNotice" class="alert alert-warn hidden">
+        Akses pengimbas QR sedang ditutup oleh Ketua Panitia. Sila gunakan pilihan dropdown di bawah.
+      </div>
+
+      <div class="method-tabs">
+        <button type="button" class="method-tab active" id="tabMethodQR">📷 IMBAS QR ALATAN</button>
+        <button type="button" class="method-tab" id="tabMethodDropdown">📋 PILIH DROPDOWN</button>
+      </div>
+
+      <!-- Kaedah A: Pengimbas QR -->
+      <div id="panelMethodQR">
+        <div class="scanner-box" id="scannerContainer">
+          <div id="qrReaderPlaceholder" style="text-align:center;padding:22px;">
+            Tekan <strong>Mula Imbas</strong> untuk membuka kamera belakang telefon.
+          </div>
+          <div id="qrReader" class="hidden"></div>
+        </div>
+        <div class="btn-row" style="margin-bottom:8px;">
+          <button type="button" class="btn btn-primary" id="btnStartScan">Mula Imbas</button>
+          <button type="button" class="btn btn-danger hidden" id="btnStopScan">Hentikan Kamera</button>
+          <select id="cameraSelect" class="hidden" style="max-width:260px;"></select>
+        </div>
+        <div id="qrFeedback" class="hidden"></div>
+      </div>
+
+      <!-- Kaedah B: Dropdown -->
+      <div id="panelMethodDropdown" class="hidden">
+        <div class="field">
+          <label for="loanItemDropdown">Pilih Alatan daripada Senarai</label>
+          <select id="loanItemDropdown">
+            <option value="">-- Pilih Alatan --</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Paparan Item Sedang Dipilih -->
+      <div id="loanSelectedItemBox" class="selected-item-box hidden">
+        <div class="form-grid">
+          <div class="field">
+            <label for="selItemName">Nama Alatan</label>
+            <input type="text" id="selItemName" readonly>
+          </div>
+          <div class="field">
+            <label for="selItemCode">Kod Unik Alatan</label>
+            <input type="text" id="selItemCode" readonly>
+          </div>
+          <div class="field">
+            <label for="selItemQty">Kuantiti Dipinjam <span class="hint" id="selItemAvailHint"></span></label>
+            <input type="number" id="selItemQty" min="1" step="1" value="1">
+          </div>
+          <div class="field">
+            <label for="selItemCondition">Keadaan Alatan</label>
+            <select id="selItemCondition">
+              <option value="Baik">Baik</option>
+              <option value="Baik (Digunakan)">Baik (Digunakan)</option>
+              <option value="Memuaskan">Memuaskan</option>
+            </select>
+          </div>
+        </div>
+        <div class="btn-row" style="margin-top:12px;">
+          <button type="button" class="btn btn-success" id="btnAddItemToCart">+ TAMBAH ALATAN</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btnClearSelectedItem">Kosongkan Pilihan</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 class="card-title">Senarai Alatan Dipilih (<span id="loanCartCount">0</span>)</h3>
+      <div id="loanCartList" class="cart-list">
+        <div class="hint">Belum ada alatan ditambah. Imbas QR atau pilih melalui dropdown, kemudian tekan <strong>TAMBAH ALATAN</strong>.</div>
+      </div>
+      <div class="btn-row" style="margin-top:16px;">
+        <button type="button" class="btn btn-primary" id="btnSubmitLoan">Sahkan Peminjaman</button>
+        <button type="button" class="btn btn-outline" id="btnCancelLoan">Batal</button>
+        <button type="button" class="btn btn-ghost" data-go-home>Kembali ke Laman Utama</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 3. PEMULANGAN ALATAN ===================== -->
+  <section id="viewReturn" class="hidden">
+    <div class="section-head">
+      <h2>Pemulangan Alatan</h2>
+      <button type="button" class="btn btn-outline btn-sm" data-go-home>← Kembali ke Laman Utama</button>
+    </div>
+
+    <div id="returnStatusBanner" class="hidden"></div>
+
+    <div class="card">
+      <div class="form-grid">
+        <div class="field col-span-2">
+          <label for="returnTeacher">1. Pilih Nama Guru <span class="req">*</span></label>
+          <select id="returnTeacher">
+            <option value="">-- Pilih Nama Guru --</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="returnDate">Tarikh Pemulangan</label>
+          <input type="date" id="returnDate">
+        </div>
+        <div class="field">
+          <label for="returnTime">Masa Pemulangan</label>
+          <input type="time" id="returnTime">
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="returnListCard">
+      <h3 class="card-title">2. Senarai Peminjaman Aktif</h3>
+      <div id="returnLoansContainer">
+        <div class="hint">Sila pilih Nama Guru di atas untuk mencari peminjaman aktif.</div>
+      </div>
+      <div class="field" style="margin-top:12px;">
+        <label for="returnNotes">Catatan Tambahan (Pilihan)</label>
+        <input type="text" id="returnNotes" maxlength="180" placeholder="Contoh: Jaring terkoyak sedikit / bola kempis">
+      </div>
+      <div class="btn-row" style="margin-top:14px;">
+        <button type="button" class="btn btn-success" id="btnSubmitReturn">Sahkan Pemulangan</button>
+        <button type="button" class="btn btn-outline" id="btnCancelReturn">Batal</button>
+        <button type="button" class="btn btn-ghost" data-go-home>Kembali ke Laman Utama</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 4. SEMAK STOK ALATAN ===================== -->
+  <section id="viewStock" class="hidden">
+    <div class="section-head">
+      <h2>Semak Stok Alatan</h2>
+      <button type="button" class="btn btn-outline btn-sm" data-go-home>← Kembali ke Laman Utama</button>
+    </div>
+
+    <div class="card">
+      <div class="filter-bar">
+        <div class="field">
+          <label for="stockSearch">Carian Nama atau Kod Alatan</label>
+          <input type="search" id="stockSearch" placeholder="Taip nama atau kod (cth: BAD-001)">
+        </div>
+        <div class="field">
+          <label for="stockCategory">Penapis Kategori</label>
+          <select id="stockCategory">
+            <option value="">Semua Kategori</option>
+          </select>
+        </div>
+        <button type="button" class="btn btn-primary" id="btnRefreshStock">Muat Semula</button>
+      </div>
+
+      <div class="btn-row" style="margin-bottom:10px;">
+        <span class="badge b-green">Hijau: Stok tersedia</span>
+        <span class="badge b-yellow">Kuning: Stok rendah</span>
+        <span class="badge b-red">Merah: Tiada stok tersedia</span>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Kod Unik</th>
+              <th>Nama Alatan</th>
+              <th>Kategori</th>
+              <th class="num">Jumlah</th>
+              <th class="num">Dipinjam</th>
+              <th class="num">Tersedia</th>
+              <th class="num">Rosak/Hilang</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="stockTableBody">
+            <tr><td colspan="8" style="text-align:center;color:#64748b;">Memuatkan data stok...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 5. LOG MASUK KETUA PANITIA ===================== -->
+  <section id="viewAdminLogin" class="hidden">
+    <div class="section-head">
+      <h2>Akses Ketua Panitia PJK</h2>
+      <button type="button" class="btn btn-outline btn-sm" data-go-home>← Kembali ke Laman Utama</button>
+    </div>
+    <div class="card" style="max-width:440px;margin:20px auto;">
+      <h3 class="card-title">Log Masuk Pentadbir</h3>
+      <p class="hint" style="margin-top:0;">Kata laluan disahkan secara selamat oleh pelayan Google Apps Script.</p>
+      <form id="adminLoginForm">
+        <div class="field" style="margin-bottom:12px;">
+          <label for="adminPasswordInput">Kata Laluan Ketua Panitia</label>
+          <input type="password" id="adminPasswordInput" autocomplete="current-password" required placeholder="Masukkan kata laluan pentadbir">
+        </div>
+        <div id="adminLoginError" class="alert alert-err hidden"></div>
+        <div class="btn-row">
+          <button type="submit" class="btn btn-primary" style="flex:1;">Log Masuk</button>
+          <button type="button" class="btn btn-outline" data-go-home>Kembali</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===================== 6. DASHBOARD KETUA PANITIA (12 MENU) ===================== -->
+  <section id="viewAdmin" class="hidden">
+    <div class="section-head">
+      <h2>Panel Ketua Panitia PJK</h2>
+      <button type="button" class="btn btn-outline btn-sm" data-go-home>Lihat Laman Utama</button>
+    </div>
+
+    <div class="admin-layout">
+      <nav class="admin-nav" aria-label="Menu Ketua Panitia">
+        <div class="admin-session-bar" id="adminSessionInfo">Sesi aktif</div>
+        <button type="button" class="admin-nav-btn active" data-admin-tab="dashboard">1. Dashboard</button>
+        <button type="button" class="admin-nav-btn" data-admin-tab="inventory">2. Pengurusan Inventori</button>
+        <button type="button" class="admin-nav-btn" data-admin-tab="teachers">3. Pengurusan Guru</button>
+        <button type="button" class="admin-nav-btn" data-admin-tab="classes">4. Pengurusan Tahun &amp; Kelas</button>
+        <button type="button" class="admin-nav-btn" data-admin-tab="activeLoans">5. Peminjaman Aktif</button>
+        <button type="button" class="admin-nav-btn" data-admin-tab="transactions">6. Sejarah Transaksi</button>
+        <button type="button" class="admin-nav-btn" data-admin-tab="qr">7. Pengurusan QR Code</button>
+        <button type="button" class="admin-nav-btn" data-admin-tab="scanner">8. Kawalan Akses Pengimbas</button>
+        <button type="button" class="admin-nav-btn" data-admin-tab="identity">9. Tetapan Identiti Portal</button>
+        <button type="button" class="admin-nav-btn" data-admin-tab="logs">10. Log Perubahan</button>
+        <button type="button" class="admin-nav-btn" data-admin-tab="reports">11. Laporan</button>
+        <button type="button" class="admin-nav-btn logout" id="btnAdminLogout">12. Log Keluar</button>
+      </nav>
+
+      <div id="adminContent"></div>
+    </div>
+  </section>
+
+  <footer class="app-footer">
+    e-PJK SMART INVENTORY 2027 · SJK TAMIL KANGKAR PULAI · Rekod disimpan selamat dalam Google Sheets
+  </footer>
+</div>
+
+<!-- MODAL AM -->
+<div id="modalBackdrop" class="modal-backdrop hidden">
+  <div class="modal-card">
+    <div class="section-head" style="margin-bottom:10px;">
+      <h2 id="modalTitle" style="font-size:1.1rem;">Tajuk</h2>
+      <button type="button" class="btn btn-outline btn-sm" id="btnCloseModal">Tutup</button>
+    </div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<!-- LOADING OVERLAY -->
+<div id="loadingOverlay" class="loading-overlay hidden">
+  <div class="loading-box">
+    <div class="spinner"></div>
+    <div id="loadingText" style="font-weight:700;color:#0f172a;">Sedang memproses...</div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toastWrap" class="toast-wrap"></div>
+
+<!-- KAWASAN CETAKAN A4 -->
+<div id="printArea"></div>
+
+<!-- BEKAS QR TERSEMBUNYI UNTUK JANA KANVAS -->
+<div id="qrTempHolder" style="position:fixed;left:-9999px;top:-9999px;width:240px;height:240px;"></div>
+
+<script>
+(() => {
+  'use strict';
+
+  /* =====================================================================
+   * KONFIGURASI UTAMA — URL WEB APP (/exec) ANDA (GMAIL ATAU DELIMa KPM)
+   * ===================================================================== */
+  const APPS_SCRIPT_URL = 'https://script.google.com/a/macros/moe-dl.edu.my/s/AKfycbyvQNxItCAQk_cUU51HTQapZCGxeQ5L_E3df5SCbqwva09aTqo00CDULNPvrMlCe1-1/exec';
+
+  const DEFAULT_PORTAL = {
+    portalTitle: 'e-PJK SMART INVENTORY 2027',
+    schoolName: 'SJK TAMIL KANGKAR PULAI',
+    schoolSubtitle: '(SEKOLAH AMANAH DAN KLUSTER KECEMERLANGAN)',
+    portalDescription: 'Sistem Pengambilan dan Pemulangan Alatan Pendidikan Jasmani',
+    logoDataUrl: '',
+    hasLogo: false
+  };
+
+  /* Status aplikasi dalam memori (tiada rekod disimpan dalam localStorage) */
+  const state = {
+    portal: { ...DEFAULT_PORTAL },
+    scannerAccess: 'OPEN',
+    lowStockThreshold: 2,
+    teachers: [],
+    classes: [],
+    years: [],
+    categories: [],
+    inventory: [],
+    serverDate: '',
+    // Peminjaman
+    loanMethod: 'QR',
+    selectedItem: null,
+    selectedItemMethod: 'QR',
+    loanCart: [],
+    loanRequestId: '',
+    // Pemulangan
+    returnActiveItems: [],
+    returnSplits: {}, // loanItemId -> [{ qty, condition }]
+    returnRequestId: '',
+    // Pengimbas QR
+    qrScanner: null,
+    scannerRunning: false,
+    lastScannedCode: '',
+    lastScannedAt: 0,
+    scanBusy: false,
+    // Pentadbir
+    adminToken: sessionStorage.getItem('epjk_adm_tok') || '',
+    adminExpiresAt: Number(sessionStorage.getItem('epjk_adm_exp') || 0),
+    adminTab: 'dashboard',
+    adminData: {
+      dashboard: null,
+      inventory: [],
+      teachers: [],
+      classes: [],
+      activeLoans: [],
+      transactions: [],
+      reports: null,
+      logs: [],
+      qrSelected: new Set(),
+      reportTab: 'teacher'
+    },
+    pendingLogoPayload: null,
+    pendingLogoRemoved: false,
+    busy: false
+  };
+
+  /* Helper DOM & Keselamatan */
+  const $ = (id) => document.getElementById(id);
+
+  function esc(val) {
+    return String(val === undefined || val === null ? '' : val)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function makeReqId(prefix) {
+    const r = (window.crypto && crypto.randomUUID)
+      ? crypto.randomUUID()
+      : (Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10));
+    return prefix + '-' + r;
+  }
+
+  function todayLocal() {
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  }
+
+  function nowTimeLocal() {
+    const d = new Date();
+    return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+  }
+
+  function showLoading(msg = 'Sedang memproses...') {
+    $('loadingText').textContent = msg;
+    $('loadingOverlay').classList.remove('hidden');
+  }
+  function hideLoading() {
+    $('loadingOverlay').classList.add('hidden');
+  }
+
+  function showToast(msg, type = 'info') {
+    const div = document.createElement('div');
+    div.className = `toast toast-${type}`;
+    div.textContent = msg;
+    $('toastWrap').appendChild(div);
+    setTimeout(() => div.remove(), 4200);
+  }
+
+  function showBanner(elId, msg, type = 'info') {
+    const el = $(elId);
+    if (!msg) { el.className = 'hidden'; el.textContent = ''; return; }
+    el.className = `alert alert-${type}`;
+    el.textContent = msg;
+  }
+
+  function openModal(title, html) {
+    $('modalTitle').textContent = title;
+    $('modalBody').innerHTML = html;
+    $('modalBackdrop').classList.remove('hidden');
+  }
+  function closeModal() {
+    $('modalBackdrop').classList.add('hidden');
+    $('modalBody').innerHTML = '';
+  }
+
+  function isConfigured() {
+    const url = String(APPS_SCRIPT_URL || '').trim();
+    return url.startsWith('https://script.google.com/') &&
+      url.includes('/macros/') &&
+      url.includes('/exec');
+  }
+
+  /* =====================================================================
+   * KOMUNIKASI API (CORS SEBENAR DENGAN text/plain)
+   * ===================================================================== */
+  async function apiCall(action, payload = {}, opts = {}) {
+    if (!isConfigured()) {
+      throw new Error('URL Apps Script tidak sah atau belum dimasukkan dalam fail index.html. Pastikan pautan bermula dengan https://script.google.com/ dan berakhir dengan /exec.');
+    }
+    const useLoading = opts.loading !== false;
+    if (useLoading) showLoading(opts.loadingText || 'Sedang berhubung dengan pelayan...');
+    try {
+      const body = JSON.stringify({
+        action,
+        payload,
+        adminToken: opts.admin ? state.adminToken : ''
+      });
+      const res = await fetch(String(APPS_SCRIPT_URL || '').trim(), {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body,
+        redirect: 'follow'
+      });
+      if (!res.ok) {
+        throw new Error(`Pelayan memulangkan ralat HTTP ${res.status}.`);
+      }
+      const text = await res.text();
+      let json;
+      try {
+        json = JSON.parse(text);
+      } catch (e) {
+        throw new Error('Respons pelayan tidak sah atau tersekat oleh log masuk Google/DELIMa. Pastikan Web App Google Apps Script di-deploy dengan akses "Anyone".');
+      }
+      if (!json.ok) {
+        const err = new Error(json.message || 'Permintaan gagal diproses.');
+        err.code = json.code || 'API_ERROR';
+        if (err.code === 'UNAUTHORIZED' && opts.admin) {
+          clearAdminSession();
+          showView('adminLogin');
+          showBanner('adminLoginError', err.message, 'err');
+        }
+        throw err;
+      }
+      return json.data;
+    } catch (err) {
+      if (err.name === 'TypeError' && /fetch|network/i.test(err.message)) {
+        throw new Error('Gagal menyambung ke pelayan Apps Script. Sila semak sambungan internet, ejaan URL /exec, atau pastikan akses Web App ditetapkan kepada "Anyone".');
+      }
+      throw err;
+    } finally {
+      if (useLoading) hideLoading();
+    }
+  }
+
+  /* =====================================================================
+   * IDENTITI PORTAL & NAVIGASI PAPARAN
+   * ===================================================================== */
+  function applyPortalIdentity(portal) {
+    const p = { ...DEFAULT_PORTAL, ...(portal || {}) };
+    state.portal = p;
+    $('hdrTitle').textContent = p.portalTitle;
+    $('hdrSchool').textContent = p.schoolName;
+    $('hdrSubtitle').textContent = p.schoolSubtitle;
+    $('hdrDesc').textContent = p.portalDescription;
+    document.title = `${p.portalTitle} — ${p.schoolName}`;
+
+    const img = $('brandLogoImg');
+    const fb = $('brandLogoFallback');
+    if (p.logoDataUrl) {
+      img.src = p.logoDataUrl;
+      img.classList.remove('hidden');
+      fb.classList.add('hidden');
+    } else {
+      img.removeAttribute('src');
+      img.classList.add('hidden');
+      fb.classList.remove('hidden');
+    }
+  }
+
+  function showView(viewName) {
+    stopScanner();
+    const views = {
+      home: 'viewHome',
+      loan: 'viewLoan',
+      return: 'viewReturn',
+      stock: 'viewStock',
+      adminLogin: 'viewAdminLogin',
+      admin: 'viewAdmin'
+    };
+    Object.values(views).forEach(id => $(id).classList.add('hidden'));
+    $(views[viewName] || 'viewHome').classList.remove('hidden');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  async function loadBootstrap(silent = false) {
+    if (!isConfigured()) {
+      showBanner('configAlert', 'Tetapan belum lengkap: Buka fail index.html dan pastikan APPS_SCRIPT_URL menggunakan URL Web App (/exec) Google Apps Script yang sah.', 'err');
+      return false;
+    }
+    showBanner('configAlert', '');
+    try {
+      const data = await apiCall('getBootstrap', {}, { loading: !silent, loadingText: 'Memuatkan data portal...' });
+      applyPortalIdentity(data.portal);
+      state.scannerAccess = data.scannerAccess || 'OPEN';
+      state.lowStockThreshold = data.lowStockThreshold ?? 2;
+      state.teachers = data.teachers || [];
+      state.classes = data.classes || [];
+      state.years = data.years || [];
+      state.categories = data.categories || [];
+      state.inventory = data.inventory || [];
+      state.serverDate = data.serverDate || todayLocal();
+      populateTeacherDropdowns();
+      populateYearDropdown();
+      populateLoanItemDropdown();
+      populateStockCategoryDropdown();
+      updateScannerAccessUI();
+      return true;
+    } catch (err) {
+      showBanner('configAlert', err.message, 'err');
+      return false;
+    }
+  }
+
+  function populateTeacherDropdowns() {
+    const html = '<option value="">-- Pilih Nama Guru --</option>' +
+      state.teachers.map(t => `<option value="${esc(t.teacherId)}">${esc(t.teacherName)}</option>`).join('');
+    $('loanTeacher').innerHTML = html;
+    $('returnTeacher').innerHTML = html;
+  }
+
+  function populateYearDropdown() {
+    const yrEl = $('loanYear');
+    const prev = yrEl.value;
+    yrEl.innerHTML = '<option value="">-- Pilih Tahun --</option>' +
+      state.years.map(y => `<option value="${esc(y)}">${esc(y)}</option>`).join('');
+    if (prev && state.years.includes(prev)) yrEl.value = prev;
+    updateClassDropdown();
+  }
+
+  function updateClassDropdown() {
+    const yr = $('loanYear').value;
+    const clsEl = $('loanClass');
+    if (!yr) {
+      clsEl.innerHTML = '<option value="">-- Pilih Tahun dahulu --</option>';
+      clsEl.disabled = true;
+      return;
+    }
+    const list = state.classes.filter(c => c.year === yr);
+    clsEl.innerHTML = '<option value="">-- Pilih Kelas --</option>' +
+      list.map(c => `<option value="${esc(c.className)}">${esc(c.className)}</option>`).join('');
+    clsEl.disabled = list.length === 0;
+  }
+
+  function populateLoanItemDropdown() {
+    const dd = $('loanItemDropdown');
+    const sorted = [...state.inventory].sort((a, b) => a.itemName.localeCompare(b.itemName) || a.itemCode.localeCompare(b.itemCode));
+    dd.innerHTML = '<option value="">-- Pilih Alatan --</option>' +
+      sorted.map(it => {
+        const disabled = it.availableQty <= 0 ? 'disabled' : '';
+        const note = it.availableQty <= 0 ? 'HABIS' : `Tersedia: ${it.availableQty}`;
+        return `<option value="${esc(it.itemCode)}" ${disabled}>${esc(it.itemName)} (${esc(it.itemCode)}) — ${note}</option>`;
+      }).join('');
+  }
+
+  function populateStockCategoryDropdown() {
+    const sel = $('stockCategory');
+    const prev = sel.value;
+    sel.innerHTML = '<option value="">Semua Kategori</option>' +
+      state.categories.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+    if (prev) sel.value = prev;
+  }
+
+  /* =====================================================================
+   * 2. PEMINJAMAN ALATAN & PENGIMBAS QR
+   * ===================================================================== */
+  async function openLoanView() {
+    showView('loan');
+    showBanner('loanStatusBanner', '');
+    await loadBootstrap(false);
+    resetLoanForm(false);
+    if (state.scannerAccess === 'CLOSED') {
+      setLoanMethod('DROPDOWN');
+    } else {
+      setLoanMethod('QR');
+    }
+  }
+
+  function resetLoanForm(clearTeacher = true) {
+    if (clearTeacher) {
+      $('loanTeacher').value = '';
+      $('loanYear').value = '';
+      updateClassDropdown();
+      $('loanPurpose').value = '';
+    }
+    $('loanDate').value = state.serverDate || todayLocal();
+    // Masa Peminjaman TIDAK ditetapkan automatik (keperluan sistem)
+    $('loanTime').value = '';
+    state.loanCart = [];
+    state.loanRequestId = makeReqId('LNREQ');
+    clearSelectedItem();
+    renderLoanCart();
+  }
+
+  function updateScannerAccessUI() {
+    const isClosed = state.scannerAccess !== 'OPEN';
+    $('scannerClosedNotice').classList.toggle('hidden', !isClosed);
+    $('tabMethodQR').disabled = isClosed;
+    $('btnStartScan').disabled = isClosed;
+    if (isClosed) {
+      stopScanner();
+      if (state.loanMethod === 'QR') setLoanMethod('DROPDOWN');
+    }
+  }
+
+  function setLoanMethod(method) {
+    if (method === 'QR' && state.scannerAccess !== 'OPEN') {
+      showToast('Akses pengimbas QR ditutup oleh Ketua Panitia.', 'err');
+      method = 'DROPDOWN';
+    }
+    state.loanMethod = method;
+    $('tabMethodQR').classList.toggle('active', method === 'QR');
+    $('tabMethodDropdown').classList.toggle('active', method === 'DROPDOWN');
+    $('panelMethodQR').classList.toggle('hidden', method !== 'QR');
+    $('panelMethodDropdown').classList.toggle('hidden', method !== 'DROPDOWN');
+    if (method !== 'QR') stopScanner();
+  }
+
+  function getQtyAlreadyInCart(code) {
+    return state.loanCart
+      .filter(l => l.itemCode === code)
+      .reduce((acc, l) => acc + l.qty, 0);
+  }
+
+  function setSelectedItem(item, method) {
+    const remaining = Math.max(0, item.availableQty - getQtyAlreadyInCart(item.itemCode));
+    state.selectedItem = item;
+    state.selectedItemMethod = method;
+    $('selItemName').value = item.itemName;
+    $('selItemCode').value = item.itemCode;
+    $('selItemAvailHint').textContent = `(Baki boleh ditambah: ${remaining})`;
+    $('selItemQty').value = remaining > 0 ? 1 : 0;
+    $('selItemQty').max = remaining;
+    $('selItemQty').min = remaining > 0 ? 1 : 0;
+    $('selItemCondition').value = 'Baik';
+    $('btnAddItemToCart').disabled = remaining <= 0;
+    $('loanSelectedItemBox').classList.remove('hidden');
+    if (remaining <= 0) {
+      showBanner('qrFeedback', `Stok bagi ${item.itemName} (${item.itemCode}) sudah habis atau semua baki telah ditambah ke senarai.`, 'warn');
+    }
+  }
+
+  function clearSelectedItem() {
+    state.selectedItem = null;
+    $('loanSelectedItemBox').classList.add('hidden');
+    $('loanItemDropdown').value = '';
+    showBanner('qrFeedback', '');
+  }
+
+  function addItemToCart() {
+    if (!state.selectedItem) return;
+    const item = state.selectedItem;
+    const qty = Math.floor(Number($('selItemQty').value || 0));
+    const condition = $('selItemCondition').value;
+    const remaining = Math.max(0, item.availableQty - getQtyAlreadyInCart(item.itemCode));
+    if (qty < 1) { showToast('Kuantiti mestilah sekurang-kurangnya 1.', 'err'); return; }
+    if (qty > remaining) {
+      showToast(`Kuantiti melebihi stok tersedia (${remaining}).`, 'err');
+      return;
+    }
+    const existing = state.loanCart.find(l => l.itemCode === item.itemCode && l.condition === condition);
+    if (existing) {
+      existing.qty += qty;
+      if (state.selectedItemMethod === 'QR') existing.inputMethod = 'QR';
+    } else {
+      state.loanCart.push({
+        itemCode: item.itemCode,
+        itemName: item.itemName,
+        qty,
+        condition,
+        inputMethod: state.selectedItemMethod
+      });
+    }
+    showToast(`${item.itemName} (${item.itemCode}) x${qty} ditambah.`, 'ok');
+    clearSelectedItem();
+    renderLoanCart();
+  }
+
+  function renderLoanCart() {
+    $('loanCartCount').textContent = state.loanCart.length;
+    const wrap = $('loanCartList');
+    if (state.loanCart.length === 0) {
+      wrap.innerHTML = '<div class="hint">Belum ada alatan ditambah. Imbas QR atau pilih melalui dropdown, kemudian tekan <strong>TAMBAH ALATAN</strong>.</div>';
+      return;
+    }
+    wrap.innerHTML = state.loanCart.map((it, idx) => `
+      <div class="cart-item">
+        <div>
+          <strong>${esc(it.itemName)}</strong> <span class="badge b-blue">${esc(it.itemCode)}</span>
+          <div class="hint">Kuantiti: <strong>${it.qty}</strong> · Keadaan: ${esc(it.condition)} · Kaedah: ${it.inputMethod === 'QR' ? 'Imbas QR' : 'Dropdown'}</div>
+        </div>
+        <button type="button" class="btn btn-danger btn-sm" data-remove-cart="${idx}">Buang</button>
+      </div>
+    `).join('');
+  }
+
+  async function submitLoan() {
+    if (state.busy) return;
+    const teacherId = $('loanTeacher').value;
+    const year = $('loanYear').value;
+    const className = $('loanClass').value;
+    const loanDate = $('loanDate').value;
+    const loanTime = $('loanTime').value;
+    const purpose = $('loanPurpose').value.trim();
+
+    if (!teacherId) return showBanner('loanStatusBanner', 'Sila pilih Nama Guru.', 'err');
+    if (!year) return showBanner('loanStatusBanner', 'Sila pilih Tahun.', 'err');
+    if (!className) return showBanner('loanStatusBanner', 'Sila pilih Kelas.', 'err');
+    if (!loanDate) return showBanner('loanStatusBanner', 'Sila pilih Tarikh Peminjaman.', 'err');
+    if (!loanTime) return showBanner('loanStatusBanner', 'Sila isi atau pilih Masa Peminjaman.', 'err');
+    if (!purpose) return showBanner('loanStatusBanner', 'Sila nyatakan Tujuan Peminjaman.', 'err');
+    if (state.loanCart.length === 0) return showBanner('loanStatusBanner', 'Sila tambah sekurang-kurangnya satu alatan.', 'err');
+
+    state.busy = true;
+    $('btnSubmitLoan').disabled = true;
+    showBanner('loanStatusBanner', '');
+    try {
+      const res = await apiCall('createLoan', {
+        clientRequestId: state.loanRequestId,
+        teacherId, year, className, loanDate, loanTime, purpose,
+        items: state.loanCart
+      }, { loadingText: 'Menyimpan rekod peminjaman...' });
+
+      const msg = res.message || 'Peminjaman alatan berjaya direkodkan.';
+      showToast(msg, 'ok');
+      showBanner('loanStatusBanner', `${msg} (ID: ${res.loanId || '-'})`, 'ok');
+      resetLoanForm(true);
+      await loadBootstrap(true);
+    } catch (err) {
+      showBanner('loanStatusBanner', err.message, 'err');
+      showToast(err.message, 'err');
+    } finally {
+      state.busy = false;
+      $('btnSubmitLoan').disabled = false;
+    }
+  }
+
+  /* Pengimbas QR html5-qrcode */
+  async function startScanner(preferredCameraId = null) {
+    if (state.scannerAccess !== 'OPEN') {
+      showBanner('qrFeedback', 'Akses pengimbas QR ditutup oleh Ketua Panitia. Sila guna pilihan dropdown.', 'warn');
+      return;
+    }
+    if (typeof Html5Qrcode === 'undefined') {
+      showBanner('qrFeedback', 'Pustaka pengimbas QR gagal dimuatkan. Sila semak sambungan internet atau gunakan dropdown.', 'err');
+      return;
+    }
+    if (location.protocol !== 'https:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
+      showBanner('qrFeedback', 'Kamera hanya berfungsi melalui pautan HTTPS (GitHub Pages).', 'err');
+      return;
+    }
+
+    await stopScanner();
+    showBanner('qrFeedback', '');
+    $('qrReaderPlaceholder').classList.add('hidden');
+    $('qrReader').classList.remove('hidden');
+
+    try {
+      state.qrScanner = new Html5Qrcode('qrReader');
+      const config = { fps: 10, qrbox: { width: 220, height: 220 }, aspectRatio: 1.0 };
+      const cameraArg = preferredCameraId ? preferredCameraId : { facingMode: 'environment' };
+
+      await state.qrScanner.start(cameraArg, config, onQrDecoded, () => {});
+      state.scannerRunning = true;
+      $('btnStartScan').classList.add('hidden');
+      $('btnStopScan').classList.remove('hidden');
+
+      try {
+        const cams = await Html5Qrcode.getCameras();
+        const sel = $('cameraSelect');
+        if (cams && cams.length > 1) {
+          sel.innerHTML = cams.map(c => `<option value="${esc(c.id)}">${esc(c.label || 'Kamera ' + c.id.slice(0, 5))}</option>`).join('');
+          if (preferredCameraId) sel.value = preferredCameraId;
+          sel.classList.remove('hidden');
+        }
+      } catch (e) {}
+    } catch (err) {
+      $('qrReader').classList.add('hidden');
+      $('qrReaderPlaceholder').classList.remove('hidden');
+      const msg = String(err || '').toLowerCase();
+      if (msg.includes('permission') || msg.includes('notallowed') || msg.includes('denied')) {
+        showBanner('qrFeedback', 'Kebenaran kamera tidak dibenarkan. Sila benarkan akses kamera pada pelayar telefon atau gunakan pilihan dropdown.', 'err');
+      } else {
+        showBanner('qrFeedback', 'Kamera tidak dapat dibuka. Pastikan tiada aplikasi lain menggunakan kamera atau guna pilihan dropdown.', 'err');
+      }
+      await stopScanner();
+    }
+  }
+
+  async function stopScanner() {
+    if (state.qrScanner && state.scannerRunning) {
+      try { await state.qrScanner.stop(); } catch (e) {}
+      try { await state.qrScanner.clear(); } catch (e) {}
+    }
+    state.scannerRunning = false;
+    state.qrScanner = null;
+    $('btnStartScan').classList.remove('hidden');
+    $('btnStopScan').classList.add('hidden');
+    $('cameraSelect').classList.add('hidden');
+    $('qrReader').classList.add('hidden');
+    $('qrReaderPlaceholder').classList.remove('hidden');
+  }
+
+  async function onQrDecoded(decodedText) {
+    if (state.scanBusy) return;
+    const code = String(decodedText || '').trim().toUpperCase();
+    const now = Date.now();
+    if (!code || (code === state.lastScannedCode && now - state.lastScannedAt < 3000)) return;
+    state.lastScannedCode = code;
+    state.lastScannedAt = now;
+    state.scanBusy = true;
+
+    await stopScanner();
+    try {
+      const item = await apiCall('lookupItemByQR', { code }, { loadingText: `Menyemak kod ${code}...` });
+      const idx = state.inventory.findIndex(i => i.itemCode === item.itemCode);
+      if (idx !== -1) state.inventory[idx] = item;
+      setSelectedItem(item, 'QR');
+      showBanner('qrFeedback', `Kod dikesan: ${item.itemName} (${item.itemCode}). Semak kuantiti dan tekan TAMBAH ALATAN.`, 'ok');
+      showToast(`Kod ${item.itemCode} berjaya diimbas.`, 'ok');
+    } catch (err) {
+      if (err.code === 'SCANNER_CLOSED') {
+        state.scannerAccess = 'CLOSED';
+        updateScannerAccessUI();
+      }
+      showBanner('qrFeedback', err.message, 'err');
+      showToast(err.message, 'err');
+    } finally {
+      state.scanBusy = false;
+    }
+  }
+
+  /* =====================================================================
+   * 3. PEMULANGAN ALATAN (SOKONG PEMULANGAN SEBAHAGIAN & PECAH KEADAAN)
+   * ===================================================================== */
+  async function openReturnView() {
+    showView('return');
+    showBanner('returnStatusBanner', '');
+    await loadBootstrap(false);
+    $('returnTeacher').value = '';
+    $('returnDate').value = state.serverDate || todayLocal();
+    $('returnTime').value = nowTimeLocal();
+    $('returnNotes').value = '';
+    state.returnActiveItems = [];
+    state.returnSplits = {};
+    state.returnRequestId = makeReqId('RTREQ');
+    $('returnLoansContainer').innerHTML = '<div class="hint">Sila pilih Nama Guru di atas untuk mencari peminjaman aktif.</div>';
+  }
+
+  async function loadTeacherActiveLoans(teacherId) {
+    state.returnActiveItems = [];
+    state.returnSplits = {};
+    if (!teacherId) {
+      $('returnLoansContainer').innerHTML = '<div class="hint">Sila pilih Nama Guru di atas untuk mencari peminjaman aktif.</div>';
+      return;
+    }
+    try {
+      const res = await apiCall('getActiveLoansByTeacher', { teacherId }, { loadingText: 'Mencari peminjaman aktif...' });
+      state.returnActiveItems = res.items || [];
+      renderReturnLoans();
+    } catch (err) {
+      showBanner('returnStatusBanner', err.message, 'err');
+    }
+  }
+
+  function renderReturnLoans() {
+    const container = $('returnLoansContainer');
+    if (state.returnActiveItems.length === 0) {
+      container.innerHTML = '<div class="alert alert-info">Tiada peminjaman aktif bagi guru yang dipilih.</div>';
+      return;
+    }
+    container.innerHTML = state.returnActiveItems.map(it => {
+      const splits = state.returnSplits[it.loanItemId] || [];
+      const sumSplit = splits.reduce((a, s) => a + (Number(s.qty) || 0), 0);
+      const checked = splits.length > 0;
+      const linesHtml = splits.map((sp, i) => `
+        <div class="return-line">
+          <input type="number" min="1" max="${it.qtyOutstanding}" value="${sp.qty}"
+            data-ret-qty="${esc(it.loanItemId)}" data-ret-idx="${i}" aria-label="Kuantiti dipulangkan">
+          <select data-ret-cond="${esc(it.loanItemId)}" data-ret-idx="${i}" aria-label="Keadaan semasa dipulangkan">
+            <option value="Baik" ${sp.condition === 'Baik' ? 'selected' : ''}>Baik (masuk stok tersedia)</option>
+            <option value="Rosak" ${sp.condition === 'Rosak' ? 'selected' : ''}>Rosak (direkod berasingan)</option>
+            <option value="Hilang" ${sp.condition === 'Hilang' ? 'selected' : ''}>Hilang (direkod berasingan)</option>
+          </select>
+          <button type="button" class="btn btn-outline btn-sm" data-ret-del-split="${esc(it.loanItemId)}" data-ret-idx="${i}">Buang</button>
+        </div>
+      `).join('');
+
+      return `
+        <div class="return-card">
+          <label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;">
+            <input type="checkbox" style="width:20px;height:20px;margin-top:2px;" data-ret-check="${esc(it.loanItemId)}" ${checked ? 'checked' : ''}>
+            <div style="flex:1;">
+              <div><strong>${esc(it.itemName)}</strong> <span class="badge b-blue">${esc(it.itemCode)}</span></div>
+              <div class="hint">Dipinjam: <strong>${it.qtyBorrowed}</strong> · Sudah pulang: ${it.qtyReturnedTotal} · <strong>Baki: ${it.qtyOutstanding}</strong></div>
+              <div class="hint">Tarikh: ${esc(it.loanDate)} ${esc(it.loanTime)} · Kelas: ${esc(it.year)} ${esc(it.className)}</div>
+            </div>
+          </label>
+          ${checked ? `
+            <div style="padding-left:30px;">
+              ${linesHtml}
+              <div class="btn-row" style="margin-top:8px;">
+                ${it.qtyOutstanding > 1 ? `<button type="button" class="btn btn-outline btn-sm" data-ret-add-split="${esc(it.loanItemId)}">+ Pecah Keadaan</button>` : ''}
+                <span class="hint ${sumSplit > it.qtyOutstanding ? 'req' : ''}">Jumlah dipilih: <strong>${sumSplit}</strong> / ${it.qtyOutstanding}</span>
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }).join('');
+  }
+
+  async function submitReturn() {
+    if (state.busy) return;
+    const teacherId = $('returnTeacher').value;
+    if (!teacherId) return showBanner('returnStatusBanner', 'Sila pilih Nama Guru.', 'err');
+
+    const itemsPayload = [];
+    for (const it of state.returnActiveItems) {
+      const splits = state.returnSplits[it.loanItemId] || [];
+      if (!splits.length) continue;
+      const totalForItem = splits.reduce((a, s) => a + Math.floor(Number(s.qty || 0)), 0);
+      if (totalForItem > it.qtyOutstanding) {
+        return showBanner('returnStatusBanner', `Kuantiti pulangan bagi ${it.itemName} (${it.itemCode}) melebihi baki pinjaman (${it.qtyOutstanding}).`, 'err');
+      }
+      for (const s of splits) {
+        const q = Math.floor(Number(s.qty || 0));
+        if (q < 1) return showBanner('returnStatusBanner', `Kuantiti pemulangan mesti sekurang-kurangnya 1 bagi ${it.itemName}.`, 'err');
+        itemsPayload.push({ loanItemId: it.loanItemId, qty: q, condition: s.condition });
+      }
+    }
+
+    if (itemsPayload.length === 0) {
+      return showBanner('returnStatusBanner', 'Sila tanda sekurang-kurangnya satu alatan yang ingin dipulangkan.', 'err');
+    }
+
+    state.busy = true;
+    $('btnSubmitReturn').disabled = true;
+    showBanner('returnStatusBanner', '');
+    try {
+      const res = await apiCall('createReturn', {
+        teacherId,
+        clientRequestId: state.returnRequestId,
+        returnDate: $('returnDate').value || todayLocal(),
+        returnTime: $('returnTime').value || nowTimeLocal(),
+        notes: $('returnNotes').value.trim(),
+        items: itemsPayload
+      }, { loadingText: 'Menyimpan rekod pemulangan...' });
+
+      const msg = res.message || 'Pemulangan alatan berjaya direkodkan.';
+      showToast(msg, 'ok');
+      showBanner('returnStatusBanner', msg, 'ok');
+      state.returnRequestId = makeReqId('RTREQ');
+      $('returnNotes').value = '';
+      await loadTeacherActiveLoans(teacherId);
+    } catch (err) {
+      showBanner('returnStatusBanner', err.message, 'err');
+      showToast(err.message, 'err');
+    } finally {
+      state.busy = false;
+      $('btnSubmitReturn').disabled = false;
+    }
+  }
+
+  /* =====================================================================
+   * 4. SEMAK STOK ALATAN (TIADA NAMA PEMINJAM / SEJARAH)
+   * ===================================================================== */
+  async function openStockView() {
+    showView('stock');
+    await refreshPublicStock();
+  }
+
+  async function refreshPublicStock() {
+    try {
+      const data = await apiCall('getPublicStock', {}, { loadingText: 'Menyemak stok terkini...' });
+      state.inventory = data.inventory || [];
+      state.categories = data.categories || [];
+      state.scannerAccess = data.scannerAccess || 'OPEN';
+      populateStockCategoryDropdown();
+      renderPublicStockTable();
+    } catch (err) {
+      $('stockTableBody').innerHTML = `<tr><td colspan="8" style="text-align:center;color:#b91c1c;">${esc(err.message)}</td></tr>`;
+    }
+  }
+
+  function renderPublicStockTable() {
+    const q = $('stockSearch').value.trim().toLowerCase();
+    const cat = $('stockCategory').value;
+    const rows = state.inventory.filter(it => {
+      if (cat && it.category !== cat) return false;
+      if (q && !(it.itemName + ' ' + it.itemCode + ' ' + it.category).toLowerCase().includes(q)) return false;
+      return true;
+    }).sort((a, b) => a.itemName.localeCompare(b.itemName) || a.itemCode.localeCompare(b.itemCode));
+
+    const tb = $('stockTableBody');
+    if (rows.length === 0) {
+      tb.innerHTML = '<tr><td colspan="8" style="text-align:center;color:#64748b;">Tiada alatan sepadan ditemui.</td></tr>';
+      return;
+    }
+    tb.innerHTML = rows.map(it => {
+      const badge = it.stockLevel === 'GREEN'
+        ? '<span class="badge b-green">Tersedia</span>'
+        : (it.stockLevel === 'YELLOW'
+          ? '<span class="badge b-yellow">Stok Rendah</span>'
+          : '<span class="badge b-red">Tiada Stok</span>');
+      return `
+        <tr>
+          <td><strong>${esc(it.itemCode)}</strong></td>
+          <td>${esc(it.itemName)}</td>
+          <td>${esc(it.category)}</td>
+          <td class="num">${it.totalQty}</td>
+          <td class="num">${it.borrowedQty}</td>
+          <td class="num"><strong>${it.availableQty}</strong></td>
+          <td class="num">${it.damagedLostQty}</td>
+          <td>${badge}</td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  /* =====================================================================
+   * 5. LOG MASUK & SESI KETUA PANITIA PJK
+   * ===================================================================== */
+  function clearAdminSession() {
+    state.adminToken = '';
+    state.adminExpiresAt = 0;
+    sessionStorage.removeItem('epjk_adm_tok');
+    sessionStorage.removeItem('epjk_adm_exp');
+  }
+
+  async function openAdminEntry() {
+    if (state.adminToken && Date.now() < state.adminExpiresAt) {
+      try {
+        const chk = await apiCall('adminCheckSession', {}, { admin: true, loadingText: 'Mengesahkan sesi...' });
+        state.adminExpiresAt = chk.expiresAt;
+        sessionStorage.setItem('epjk_adm_exp', String(chk.expiresAt));
+        showView('admin');
+        await switchAdminTab(state.adminTab || 'dashboard');
+        return;
+      } catch (e) {
+        clearAdminSession();
+      }
+    }
+    showBanner('adminLoginError', '');
+    $('adminPasswordInput').value = '';
+    showView('adminLogin');
+  }
+
+  async function handleAdminLoginSubmit(e) {
+    e.preventDefault();
+    const pwd = $('adminPasswordInput').value;
+    if (!pwd) return;
+    showBanner('adminLoginError', '');
+    try {
+      const res = await apiCall('adminLogin', { password: pwd }, { loadingText: 'Mengesahkan kata laluan...' });
+      state.adminToken = res.adminToken;
+      state.adminExpiresAt = res.expiresAt;
+      sessionStorage.setItem('epjk_adm_tok', res.adminToken);
+      sessionStorage.setItem('epjk_adm_exp', String(res.expiresAt));
+      $('adminPasswordInput').value = '';
+      showToast('Log masuk Ketua Panitia berjaya.', 'ok');
+      showView('admin');
+      await switchAdminTab('dashboard');
+    } catch (err) {
+      showBanner('adminLoginError', err.message, 'err');
+    }
+  }
+
+  async function doAdminLogout() {
+    try { await apiCall('adminLogout', {}, { admin: true, loading: false }); } catch (e) {}
+    clearAdminSession();
+    showToast('Anda telah log keluar.', 'info');
+    showView('home');
+  }
+
+  function updateSessionInfoBar() {
+    if (!state.adminExpiresAt) return;
+    const d = new Date(state.adminExpiresAt);
+    const t = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+    $('adminSessionInfo').innerHTML = `<strong>Ketua Panitia Aktif</strong><br>Tamat sesi: ${t}`;
+  }
+
+  async function switchAdminTab(tab) {
+    state.adminTab = tab;
+    document.querySelectorAll('.admin-nav-btn[data-admin-tab]').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.adminTab === tab);
+    });
+    updateSessionInfoBar();
+
+    try {
+      if (tab === 'dashboard') return await renderAdminDashboard();
+      if (tab === 'inventory') return await renderAdminInventory();
+      if (tab === 'teachers')  return await renderAdminTeachers();
+      if (tab === 'classes')   return await renderAdminClasses();
+      if (tab === 'activeLoans') return await renderAdminActiveLoans();
+      if (tab === 'transactions') return await renderAdminTransactions();
+      if (tab === 'qr')        return await renderAdminQR();
+      if (tab === 'scanner')   return await renderAdminScannerControl();
+      if (tab === 'identity')  return await renderAdminIdentity();
+      if (tab === 'logs')      return await renderAdminLogs();
+      if (tab === 'reports')   return await renderAdminReports();
+    } catch (err) {
+      $('adminContent').innerHTML = `<div class="alert alert-err">${esc(err.message)}</div>`;
+    }
+  }
+
+  /* --- TAB 1: DASHBOARD --- */
+  async function renderAdminDashboard() {
+    const data = await apiCall('getAdminDashboard', {}, { admin: true });
+    state.adminData.dashboard = data;
+    state.scannerAccess = data.scannerAccess;
+    applyPortalIdentity(data.portal);
+    const k = data.kpis;
+    const lowHtml = (data.lowStockItems || []).length === 0
+      ? '<div class="hint">Semua alatan aktif mempunyai stok yang mencukupi.</div>'
+      : `<div class="table-wrap"><table><thead><tr><th>Kod</th><th>Nama Alatan</th><th class="num">Tersedia</th><th>Status</th></tr></thead><tbody>` +
+        data.lowStockItems.map(i => `
+          <tr>
+            <td><strong>${esc(i.itemCode)}</strong></td>
+            <td>${esc(i.itemName)}</td>
+            <td class="num">${i.availableQty} / ${i.totalQty}</td>
+            <td>${i.availableQty <= 0 ? '<span class="badge b-red">Tiada Stok</span>' : '<span class="badge b-yellow">Stok Rendah</span>'}</td>
+          </tr>
+        `).join('') + '</tbody></table></div>';
+
+    $('adminContent').innerHTML = `
+      <div class="card">
+        <div class="section-head">
+          <h2>Dashboard Ringkasan Inventori</h2>
+          <span class="badge ${data.scannerAccess === 'OPEN' ? 'b-green' : 'b-red'}">Pengimbas QR Guru: ${data.scannerAccess === 'OPEN' ? 'DIBUKA' : 'DITUTUP'}</span>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi-card"><div class="kpi-val">${k.totalItemTypes}</div><div class="kpi-label">Jenis Alatan Aktif</div></div>
+          <div class="kpi-card"><div class="kpi-val">${k.totalUnits}</div><div class="kpi-label">Jumlah Keseluruhan Unit</div></div>
+          <div class="kpi-card" style="border-left-color:#15803d;"><div class="kpi-val">${k.totalAvailable}</div><div class="kpi-label">Stok Tersedia</div></div>
+          <div class="kpi-card" style="border-left-color:#0284c7;"><div class="kpi-val">${k.totalBorrowed}</div><div class="kpi-label">Unit Sedang Dipinjam</div></div>
+          <div class="kpi-card" style="border-left-color:#d97706;"><div class="kpi-val">${k.unreturnedLoanCount}</div><div class="kpi-label">Transaksi Belum Pulang</div></div>
+          <div class="kpi-card" style="border-left-color:#dc2626;"><div class="kpi-val">${k.totalDamaged}</div><div class="kpi-label">Unit Rosak</div></div>
+          <div class="kpi-card" style="border-left-color:#7f1d1d;"><div class="kpi-val">${k.totalLost}</div><div class="kpi-label">Unit Hilang</div></div>
+          <div class="kpi-card"><div class="kpi-val">${k.totalLoanTx}</div><div class="kpi-label">Jumlah Transaksi Pinjam</div></div>
+          <div class="kpi-card"><div class="kpi-val">${k.totalReturnTx}</div><div class="kpi-label">Jumlah Transaksi Pulang</div></div>
+        </div>
+        <h3 class="card-title">Amaran Stok Rendah / Habis (≤ ${data.lowStockThreshold})</h3>
+        ${lowHtml}
+      </div>
+    `;
+  }
+
+  /* --- TAB 2: PENGURUSAN INVENTORI --- */
+  async function renderAdminInventory() {
+    const res = await apiCall('getAdminInventory', {}, { admin: true });
+    state.adminData.inventory = res.items || [];
+    $('adminContent').innerHTML = `
+      <div class="card">
+        <h3 class="card-title">Tambah Alatan Baharu</h3>
+        <form id="frmAddInv" class="form-grid-3">
+          <div class="field">
+            <label for="addInvCode">Kod Unik <span class="req">*</span></label>
+            <input type="text" id="addInvCode" required placeholder="Cth: BAD-001 atau KON-001">
+          </div>
+          <div class="field">
+            <label for="addInvName">Nama Alatan <span class="req">*</span></label>
+            <input type="text" id="addInvName" required placeholder="Cth: Raket Badminton">
+          </div>
+          <div class="field">
+            <label for="addInvCat">Kategori <span class="req">*</span></label>
+            <input type="text" id="addInvCat" required placeholder="Cth: Badminton / Bola Sepak">
+          </div>
+          <div class="field">
+            <label for="addInvType">Jenis Inventori</label>
+            <select id="addInvType">
+              <option value="INDIVIDUAL">Individu (Maks. 1 unit per kod)</option>
+              <option value="BULK">Berkumpulan (Berkuantiti)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="addInvQty">Jumlah Unit</label>
+            <input type="number" id="addInvQty" min="1" value="1" disabled>
+          </div>
+          <div class="field">
+            <label for="addInvCond">Keadaan</label>
+            <select id="addInvCond">
+              <option value="Baik">Baik</option>
+              <option value="Baik (Digunakan)">Baik (Digunakan)</option>
+              <option value="Rosak">Rosak</option>
+            </select>
+          </div>
+          <div class="field col-span-2">
+            <label for="addInvNotes">Catatan (Pilihan)</label>
+            <input type="text" id="addInvNotes" placeholder="Lokasi simpan / jenama / nota">
+          </div>
+          <div class="field" style="justify-content:flex-end;">
+            <button type="submit" class="btn btn-primary">+ Tambah Alatan</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="section-head">
+          <h2>Senarai Inventori (${state.adminData.inventory.length})</h2>
+          <input type="search" id="admInvSearch" placeholder="Cari kod / nama / kategori..." style="max-width:260px;">
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Kod</th>
+                <th>Nama &amp; Kategori</th>
+                <th class="num">Jenis</th>
+                <th class="num">Jumlah</th>
+                <th class="num">Pinjam</th>
+                <th class="num">Sedia</th>
+                <th class="num">Rosak/Hilang</th>
+                <th>Status</th>
+                <th>Tindakan</th>
+              </tr>
+            </thead>
+            <tbody id="admInvTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    `;
+    renderAdminInvRows();
+    $('addInvType').onchange = (e) => {
+      const bulk = e.target.value === 'BULK';
+      $('addInvQty').disabled = !bulk;
+      if (!bulk) $('addInvQty').value = 1;
+    };
+    $('admInvSearch').oninput = renderAdminInvRows;
+    $('frmAddInv').onsubmit = async (e) => {
+      e.preventDefault();
+      try {
+        await apiCall('addInventory', {
+          itemCode: $('addInvCode').value.trim().toUpperCase(),
+          itemName: $('addInvName').value.trim(),
+          category: $('addInvCat').value.trim(),
+          trackingType: $('addInvType').value,
+          totalQty: Number($('addInvQty').value || 1),
+          condition: $('addInvCond').value,
+          notes: $('addInvNotes').value.trim()
+        }, { admin: true });
+        showToast('Alatan baharu berjaya ditambah.', 'ok');
+        await renderAdminInventory();
+      } catch (err) { showToast(err.message, 'err'); }
+    };
+  }
+
+  function renderAdminInvRows() {
+    const q = ($('admInvSearch')?.value || '').toLowerCase();
+    const list = state.adminData.inventory.filter(it => !q || (it.itemCode + ' ' + it.itemName + ' ' + it.category).toLowerCase().includes(q));
+    $('admInvTbody').innerHTML = list.length === 0
+      ? '<tr><td colspan="9" style="text-align:center;color:#64748b;">Tiada rekod inventori.</td></tr>'
+      : list.map(it => `
+        <tr>
+          <td><strong>${esc(it.itemCode)}</strong></td>
+          <td><div><strong>${esc(it.itemName)}</strong></div><div class="hint">${esc(it.category)} · ${esc(it.condition)}</div></td>
+          <td class="num"><span class="badge b-gray">${it.trackingType === 'BULK' ? 'Kumpulan' : 'Individu'}</span></td>
+          <td class="num">${it.totalQty}</td>
+          <td class="num">${it.borrowedQty}</td>
+          <td class="num"><strong>${it.availableQty}</strong></td>
+          <td class="num">${it.damagedQty} / ${it.lostQty}</td>
+          <td>${it.status === 'ACTIVE' ? '<span class="badge b-green">Aktif</span>' : '<span class="badge b-red">Tidak Aktif</span>'}</td>
+          <td>
+            <div class="btn-row" style="gap:4px;">
+              <button type="button" class="btn btn-outline btn-sm" data-inv-edit="${esc(it.itemCode)}">Edit</button>
+              ${it.trackingType === 'BULK' ? `<button type="button" class="btn btn-outline btn-sm" data-inv-addstock="${esc(it.itemCode)}">+Stok</button>` : ''}
+              <button type="button" class="btn btn-outline btn-sm" data-inv-qr="${esc(it.itemCode)}">QR</button>
+              <button type="button" class="btn ${it.status === 'ACTIVE' ? 'btn-danger' : 'btn-success'} btn-sm" data-inv-toggle="${esc(it.itemCode)}" data-next-status="${it.status === 'ACTIVE' ? 'INACTIVE' : 'ACTIVE'}">${it.status === 'ACTIVE' ? 'Nyahaktif' : 'Aktifkan'}</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+  }
+
+  function openEditInvModal(code) {
+    const it = state.adminData.inventory.find(x => x.itemCode === code);
+    if (!it) return;
+    const isBulk = it.trackingType === 'BULK';
+    openModal(`Kemaskini Alatan: ${it.itemCode}`, `
+      <form id="frmEditInv" class="form-grid">
+        <div class="field col-span-2">
+          <label>Nama Alatan</label>
+          <input type="text" id="edInvName" value="${esc(it.itemName)}" required>
+        </div>
+        <div class="field">
+          <label>Kategori</label>
+          <input type="text" id="edInvCat" value="${esc(it.category)}" required>
+        </div>
+        <div class="field">
+          <label>Jumlah Unit ${isBulk ? '' : '(Individu = 1)'}</label>
+          <input type="number" id="edInvTotal" min="1" value="${it.totalQty}" ${isBulk ? '' : 'disabled'}>
+        </div>
+        <div class="field">
+          <label>Unit Rosak</label>
+          <input type="number" id="edInvDmg" min="0" value="${it.damagedQty}">
+        </div>
+        <div class="field">
+          <label>Unit Hilang</label>
+          <input type="number" id="edInvLost" min="0" value="${it.lostQty}">
+        </div>
+        <div class="field">
+          <label>Keadaan</label>
+          <select id="edInvCond">
+            ${['Baik', 'Baik (Digunakan)', 'Memuaskan', 'Rosak', 'Hilang', 'Sebahagian Rosak/Hilang'].map(c =>
+              `<option value="${c}" ${it.condition === c ? 'selected' : ''}>${c}</option>`
+            ).join('')}
+          </select>
+        </div>
+        <div class="field">
+          <label>Status</label>
+          <select id="edInvStatus">
+            <option value="ACTIVE" ${it.status === 'ACTIVE' ? 'selected' : ''}>Aktif</option>
+            <option value="INACTIVE" ${it.status === 'INACTIVE' ? 'selected' : ''}>Tidak Aktif</option>
+          </select>
+        </div>
+        <div class="field col-span-2">
+          <label>Catatan</label>
+          <input type="text" id="edInvNotes" value="${esc(it.notes)}">
+        </div>
+        <div class="col-span-2 btn-row">
+          <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
+          <button type="button" class="btn btn-outline" id="btnCancelModal">Batal</button>
+        </div>
+      </form>
+    `);
+    $('btnCancelModal').onclick = closeModal;
+    $('frmEditInv').onsubmit = async (e) => {
+      e.preventDefault();
+      try {
+        await apiCall('updateInventory', {
+          itemCode: code,
+          itemName: $('edInvName').value.trim(),
+          category: $('edInvCat').value.trim(),
+          totalQty: Number($('edInvTotal').value || 1),
+          damagedQty: Number($('edInvDmg').value || 0),
+          lostQty: Number($('edInvLost').value || 0),
+          condition: $('edInvCond').value,
+          status: $('edInvStatus').value,
+          notes: $('edInvNotes').value.trim()
+        }, { admin: true });
+        closeModal();
+        showToast('Alatan berjaya dikemas kini.', 'ok');
+        await renderAdminInventory();
+      } catch (err) { showToast(err.message, 'err'); }
+    };
+  }
+
+  function openAddStockModal(code) {
+    const it = state.adminData.inventory.find(x => x.itemCode === code);
+    if (!it) return;
+    openModal(`Tambah Stok: ${it.itemCode}`, `
+      <form id="frmAddStock">
+        <p class="hint" style="margin-top:0;"><strong>${esc(it.itemName)}</strong> — Jumlah semasa: ${it.totalQty} unit</p>
+        <div class="field" style="margin-bottom:14px;">
+          <label for="addStockAmt">Bilangan Unit Baharu Ditambah</label>
+          <input type="number" id="addStockAmt" min="1" value="1" required>
+        </div>
+        <div class="btn-row">
+          <button type="submit" class="btn btn-success">Tambah Stok</button>
+          <button type="button" class="btn btn-outline" id="btnCancelModal2">Batal</button>
+        </div>
+      </form>
+    `);
+    $('btnCancelModal2').onclick = closeModal;
+    $('frmAddStock').onsubmit = async (e) => {
+      e.preventDefault();
+      try {
+        await apiCall('addInventoryStock', { itemCode: code, addQty: Number($('addStockAmt').value) }, { admin: true });
+        closeModal();
+        showToast('Stok baharu berjaya ditambah.', 'ok');
+        await renderAdminInventory();
+      } catch (err) { showToast(err.message, 'err'); }
+    };
+  }
+
+  /* --- TAB 3: PENGURUSAN GURU --- */
+  async function renderAdminTeachers() {
+    const res = await apiCall('getAdminTeachers', {}, { admin: true });
+    state.adminData.teachers = res.teachers || [];
+    $('adminContent').innerHTML = `
+      <div class="card">
+        <h3 class="card-title">Tambah Nama Guru</h3>
+        <form id="frmAddTeacher" class="form-grid-3">
+          <div class="field">
+            <label>Nama Guru <span class="req">*</span></label>
+            <input type="text" id="addTName" required placeholder="Nama penuh guru">
+          </div>
+          <div class="field">
+            <label>Kod Guru (Pilihan)</label>
+            <input type="text" id="addTCode" placeholder="Cth: G001">
+          </div>
+          <div class="field">
+            <label>Catatan Sesi (Pentadbir Sahaja)</label>
+            <select id="addTSess">
+              <option value="">Tiada</option>
+              <option value="Pagi">Pagi</option>
+              <option value="Petang">Petang</option>
+            </select>
+          </div>
+          <div class="field">
+            <button type="submit" class="btn btn-primary">+ Tambah Guru</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">Senarai Guru (${state.adminData.teachers.length})</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Nama Guru</th><th>Kod</th><th>Sesi (Pentadbir)</th><th>Status</th><th>Tindakan</th></tr></thead>
+            <tbody>
+              ${state.adminData.teachers.length === 0 ? '<tr><td colspan="5" style="text-align:center;color:#64748b;">Tiada guru didaftarkan.</td></tr>' :
+              state.adminData.teachers.map(t => `
+                <tr>
+                  <td><strong>${esc(t.teacherName)}</strong></td>
+                  <td>${esc(t.staffCode || '-')}</td>
+                  <td>${esc(t.sessionNote || '-')}</td>
+                  <td>${t.status === 'ACTIVE' ? '<span class="badge b-green">Aktif</span>' : '<span class="badge b-red">Tidak Aktif</span>'}</td>
+                  <td>
+                    <div class="btn-row" style="gap:4px;">
+                      <button type="button" class="btn btn-outline btn-sm" data-t-edit="${esc(t.teacherId)}">Edit</button>
+                      <button type="button" class="btn ${t.status === 'ACTIVE' ? 'btn-danger' : 'btn-success'} btn-sm" data-t-toggle="${esc(t.teacherId)}" data-next-status="${t.status === 'ACTIVE' ? 'INACTIVE' : 'ACTIVE'}">${t.status === 'ACTIVE' ? 'Nyahaktif' : 'Aktifkan'}</button>
+                    </div>
+                  </td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+    $('frmAddTeacher').onsubmit = async (e) => {
+      e.preventDefault();
+      try {
+        await apiCall('addTeacher', {
+          teacherName: $('addTName').value.trim(),
+          staffCode: $('addTCode').value.trim(),
+          sessionNote: $('addTSess').value
+        }, { admin: true });
+        showToast('Guru berjaya ditambah.', 'ok');
+        await renderAdminTeachers();
+      } catch (err) { showToast(err.message, 'err'); }
+    };
+  }
+
+  function openEditTeacherModal(id) {
+    const t = state.adminData.teachers.find(x => x.teacherId === id);
+    if (!t) return;
+    openModal('Kemaskini Maklumat Guru', `
+      <form id="frmEditT" class="form-grid">
+        <div class="field col-span-2"><label>Nama Guru</label><input type="text" id="edTName" value="${esc(t.teacherName)}" required></div>
+        <div class="field"><label>Kod Guru</label><input type="text" id="edTCode" value="${esc(t.staffCode)}"></div>
+        <div class="field"><label>Catatan Sesi</label>
+          <select id="edTSess">
+            <option value="" ${!t.sessionNote ? 'selected' : ''}>Tiada</option>
+            <option value="Pagi" ${t.sessionNote === 'Pagi' ? 'selected' : ''}>Pagi</option>
+            <option value="Petang" ${t.sessionNote === 'Petang' ? 'selected' : ''}>Petang</option>
+          </select>
+        </div>
+        <div class="col-span-2 btn-row">
+          <button type="submit" class="btn btn-primary">Simpan</button>
+          <button type="button" class="btn btn-outline" onclick="document.getElementById('btnCloseModal').click()">Batal</button>
+        </div>
+      </form>
+    `);
+    $('frmEditT').onsubmit = async (e) => {
+      e.preventDefault();
+      try {
+        await apiCall('updateTeacher', {
+          teacherId: id,
+          teacherName: $('edTName').value.trim(),
+          staffCode: $('edTCode').value.trim(),
+          sessionNote: $('edTSess').value
+        }, { admin: true });
+        closeModal();
+        showToast('Rekod guru dikemas kini.', 'ok');
+        await renderAdminTeachers();
+      } catch (err) { showToast(err.message, 'err'); }
+    };
+  }
+
+  /* --- TAB 4: PENGURUSAN TAHUN & KELAS --- */
+  async function renderAdminClasses() {
+    const res = await apiCall('getAdminClasses', {}, { admin: true });
+    state.adminData.classes = res.classes || [];
+    $('adminContent').innerHTML = `
+      <div class="card">
+        <h3 class="card-title">Tambah Tahun &amp; Kelas</h3>
+        <form id="frmAddClass" class="form-grid-3">
+          <div class="field">
+            <label>Tahun <span class="req">*</span></label>
+            <select id="addCYear" required>
+              ${[1, 2, 3, 4, 5, 6].map(n => `<option value="Tahun ${n}">Tahun ${n}</option>`).join('')}
+            </select>
+          </div>
+          <div class="field">
+            <label>Nama Kelas <span class="req">*</span></label>
+            <input type="text" id="addCName" required placeholder="Cth: 1 Valluvar / 4 Mawar">
+          </div>
+          <div class="field">
+            <label>Catatan Sesi (Pentadbir Sahaja)</label>
+            <select id="addCSess">
+              <option value="">Tiada</option>
+              <option value="Pagi">Pagi</option>
+              <option value="Petang">Petang</option>
+            </select>
+          </div>
+          <div class="field">
+            <button type="submit" class="btn btn-primary">+ Tambah Kelas</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">Senarai Kelas (${state.adminData.classes.length})</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Tahun</th><th>Nama Kelas</th><th>Sesi (Pentadbir)</th><th>Status</th><th>Tindakan</th></tr></thead>
+            <tbody>
+              ${state.adminData.classes.length === 0 ? '<tr><td colspan="5" style="text-align:center;color:#64748b;">Tiada kelas didaftarkan.</td></tr>' :
+              state.adminData.classes.map(c => `
+                <tr>
+                  <td><strong>${esc(c.year)}</strong></td>
+                  <td>${esc(c.className)}</td>
+                  <td>${esc(c.sessionNote || '-')}</td>
+                  <td>${c.status === 'ACTIVE' ? '<span class="badge b-green">Aktif</span>' : '<span class="badge b-red">Tidak Aktif</span>'}</td>
+                  <td>
+                    <div class="btn-row" style="gap:4px;">
+                      <button type="button" class="btn btn-outline btn-sm" data-c-edit="${esc(c.classId)}">Edit</button>
+                      <button type="button" class="btn ${c.status === 'ACTIVE' ? 'btn-danger' : 'btn-success'} btn-sm" data-c-toggle="${esc(c.classId)}" data-next-status="${c.status === 'ACTIVE' ? 'INACTIVE' : 'ACTIVE'}">${c.status === 'ACTIVE' ? 'Nyahaktif' : 'Aktifkan'}</button>
+                    </div>
+                  </td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+    $('frmAddClass').onsubmit = async (e) => {
+      e.preventDefault();
+      try {
+        await apiCall('addClass', {
+          year: $('addCYear').value,
+          className: $('addCName').value.trim(),
+          sessionNote: $('addCSess').value
+        }, { admin: true });
+        showToast('Kelas berjaya ditambah.', 'ok');
+        await renderAdminClasses();
+      } catch (err) { showToast(err.message, 'err'); }
+    };
+  }
+
+  function openEditClassModal(id) {
+    const c = state.adminData.classes.find(x => x.classId === id);
+    if (!c) return;
+    openModal('Kemaskini Kelas', `
+      <form id="frmEditC" class="form-grid">
+        <div class="field"><label>Tahun</label>
+          <select id="edCYear">${[1, 2, 3, 4, 5, 6].map(n => `<option value="Tahun ${n}" ${c.year === 'Tahun ' + n ? 'selected' : ''}>Tahun ${n}</option>`).join('')}</select>
+        </div>
+        <div class="field"><label>Nama Kelas</label><input type="text" id="edCName" value="${esc(c.className)}" required></div>
+        <div class="field col-span-2"><label>Catatan Sesi</label>
+          <select id="edCSess">
+            <option value="" ${!c.sessionNote ? 'selected' : ''}>Tiada</option>
+            <option value="Pagi" ${c.sessionNote === 'Pagi' ? 'selected' : ''}>Pagi</option>
+            <option value="Petang" ${c.sessionNote === 'Petang' ? 'selected' : ''}>Petang</option>
+          </select>
+        </div>
+        <div class="col-span-2 btn-row">
+          <button type="submit" class="btn btn-primary">Simpan</button>
+          <button type="button" class="btn btn-outline" onclick="document.getElementById('btnCloseModal').click()">Batal</button>
+        </div>
+      </form>
+    `);
+    $('frmEditC').onsubmit = async (e) => {
+      e.preventDefault();
+      try {
+        await apiCall('updateClass', {
+          classId: id, year: $('edCYear').value, className: $('edCName').value.trim(), sessionNote: $('edCSess').value
+        }, { admin: true });
+        closeModal();
+        showToast('Kelas dikemas kini.', 'ok');
+        await renderAdminClasses();
+      } catch (err) { showToast(err.message, 'err'); }
+    };
+  }
+
+  /* --- TAB 5: PEMINJAMAN AKTIF --- */
+  async function renderAdminActiveLoans() {
+    const res = await apiCall('getAdminActiveLoans', {}, { admin: true });
+    state.adminData.activeLoans = res.items || [];
+    $('adminContent').innerHTML = `
+      <div class="card">
+        <div class="section-head">
+          <h2>Peminjaman Aktif (${state.adminData.activeLoans.length})</h2>
+          <button type="button" class="btn btn-outline btn-sm" id="btnPrintActiveLoans">Cetak</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Tarikh / Masa</th><th>Guru</th><th>Kelas</th><th>Alatan &amp; Kod</th><th class="num">Pinjam</th><th class="num">Baki</th><th>Tujuan</th></tr></thead>
+            <tbody>
+              ${state.adminData.activeLoans.length === 0 ? '<tr><td colspan="7" style="text-align:center;color:#64748b;">Tiada peminjaman aktif pada masa ini.</td></tr>' :
+              state.adminData.activeLoans.map(l => `
+                <tr>
+                  <td>${esc(l.loanDate)}<div class="hint">${esc(l.loanTime)}</div></td>
+                  <td><strong>${esc(l.teacherName)}</strong></td>
+                  <td>${esc(l.year)} ${esc(l.className)}</td>
+                  <td>${esc(l.itemName)} <span class="badge b-blue">${esc(l.itemCode)}</span></td>
+                  <td class="num">${l.qtyBorrowed}</td>
+                  <td class="num"><strong style="color:#b91c1c;">${l.qtyOutstanding}</strong></td>
+                  <td>${esc(l.purpose)}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+    $('btnPrintActiveLoans').onclick = () => {
+      printHtmlReport('Senarai Peminjaman Aktif', ['Tarikh', 'Masa', 'Guru', 'Kelas', 'Kod', 'Alatan', 'Baki', 'Tujuan'],
+        state.adminData.activeLoans.map(l => [l.loanDate, l.loanTime, l.teacherName, `${l.year} ${l.className}`, l.itemCode, l.itemName, l.qtyOutstanding, l.purpose]));
+    };
+  }
+
+  /* --- TAB 6: SEJARAH TRANSAKSI --- */
+  async function renderAdminTransactions() {
+    const [tRes, txRes] = await Promise.all([
+      apiCall('getAdminTeachers', {}, { admin: true, loading: false }),
+      apiCall('getAdminTransactions', { type: 'ALL' }, { admin: true })
+    ]);
+    state.adminData.teachers = tRes.teachers || [];
+    state.adminData.transactions = txRes.transactions || [];
+    $('adminContent').innerHTML = `
+      <div class="card">
+        <div class="section-head">
+          <h2>Sejarah Transaksi Penuh</h2>
+          <div class="btn-row">
+            <button type="button" class="btn btn-outline btn-sm" id="btnTxCsv">Eksport CSV</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btnTxPrint">Cetak</button>
+          </div>
+        </div>
+        <div class="form-grid-3" style="margin-bottom:12px;">
+          <div class="field"><label>Jenis</label>
+            <select id="txType"><option value="ALL">Semua</option><option value="LOAN">Peminjaman</option><option value="RETURN">Pemulangan</option></select>
+          </div>
+          <div class="field"><label>Guru</label>
+            <select id="txTeacher"><option value="">Semua Guru</option>${state.adminData.teachers.map(t => `<option value="${esc(t.teacherId)}">${esc(t.teacherName)}</option>`).join('')}</select>
+          </div>
+          <div class="field"><label>Kod Alatan</label><input type="text" id="txCode" placeholder="Cth: BAD-001"></div>
+          <div class="field"><label>Dari Tarikh</label><input type="date" id="txFrom"></div>
+          <div class="field"><label>Hingga Tarikh</label><input type="date" id="txTo"></div>
+          <div class="field"><label>Carian</label><input type="search" id="txSearch" placeholder="Nama / catatan / ID"></div>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" id="btnTxFilter" style="margin-bottom:12px;">Tapis Transaksi</button>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Tarikh</th><th>Jenis</th><th>Guru</th><th>Alatan &amp; Kod</th><th class="num">Qty</th><th>Keadaan / Status</th><th>Butiran</th></tr></thead>
+            <tbody id="txTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    `;
+    const draw = () => {
+      const list = state.adminData.transactions;
+      $('txTbody').innerHTML = list.length === 0
+        ? '<tr><td colspan="7" style="text-align:center;color:#64748b;">Tiada transaksi ditemui.</td></tr>'
+        : list.map(r => `
+          <tr>
+            <td>${esc(r.date)}<div class="hint">${esc(r.time)}</div></td>
+            <td><span class="badge ${r.txType === 'PEMINJAMAN' ? 'b-blue' : 'b-green'}">${esc(r.txType)}</span></td>
+            <td><strong>${esc(r.teacherName)}</strong><div class="hint">${esc(r.yearClass)}</div></td>
+            <td>${esc(r.itemName)} <span class="badge b-gray">${esc(r.itemCode)}</span></td>
+            <td class="num"><strong>${r.qty}</strong></td>
+            <td>${esc(r.condition)}</td>
+            <td class="hint">${esc(r.detail)}</td>
+          </tr>
+        `).join('');
+    };
+    draw();
+    $('btnTxFilter').onclick = async () => {
+      try {
+        const res = await apiCall('getAdminTransactions', {
+          type: $('txType').value, teacherId: $('txTeacher').value, itemCode: $('txCode').value.trim(),
+          dateFrom: $('txFrom').value, dateTo: $('txTo').value, search: $('txSearch').value.trim()
+        }, { admin: true });
+        state.adminData.transactions = res.transactions || [];
+        draw();
+      } catch (err) { showToast(err.message, 'err'); }
+    };
+    $('btnTxCsv').onclick = () => {
+      downloadCsv('sejarah_transaksi_epjk.csv',
+        ['ID', 'Jenis', 'Tarikh', 'Masa', 'Guru', 'Kelas', 'Kod', 'Alatan', 'Kuantiti', 'Keadaan', 'Status', 'Butiran'],
+        state.adminData.transactions.map(r => [r.txId, r.txType, r.date, r.time, r.teacherName, r.yearClass, r.itemCode, r.itemName, r.qty, r.condition, r.status, r.detail]));
+    };
+    $('btnTxPrint').onclick = () => {
+      printHtmlReport('Sejarah Transaksi Penuh e-PJK',
+        ['Tarikh', 'Jenis', 'Guru', 'Kod', 'Alatan', 'Qty', 'Keadaan', 'Butiran'],
+        state.adminData.transactions.map(r => [r.date, r.txType, r.teacherName, r.itemCode, r.itemName, r.qty, r.condition, r.detail]));
+    };
+  }
+
+  /* --- TAB 7: PENGURUSAN QR CODE --- */
+  async function generateQrDataUrl(code) {
+    if (typeof QRCode === 'undefined') throw new Error('Pustaka penjana QR gagal dimuatkan.');
+    const holder = $('qrTempHolder');
+    holder.innerHTML = '';
+    new QRCode(holder, {
+      text: code,
+      width: 240,
+      height: 240,
+      colorDark: '#000000',
+      colorLight: '#ffffff',
+      correctLevel: QRCode.CorrectLevel.H
+    });
+    await new Promise(r => setTimeout(r, 40));
+    const canvas = holder.querySelector('canvas');
+    if (canvas) return canvas.toDataURL('image/png');
+    const img = holder.querySelector('img');
+    return img ? img.src : '';
+  }
+
+  async function buildLabelPngDataUrl(item) {
+    const qrSrc = await generateQrDataUrl(item.itemCode);
+    const img = new Image();
+    img.src = qrSrc;
+    await new Promise((res, rej) => { img.onload = res; img.onerror = rej; });
+    const c = document.createElement('canvas');
+    c.width = 420;
+    c.height = 510;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, c.width, c.height);
+    ctx.strokeStyle = '#0f172a';
+    ctx.lineWidth = 4;
+    ctx.strokeRect(10, 10, c.width - 20, c.height - 20);
+    ctx.drawImage(img, 60, 32, 300, 300);
+    ctx.fillStyle = '#0f172a';
+    ctx.textAlign = 'center';
+    ctx.font = 'bold 24px Arial, sans-serif';
+    const name = item.itemName.length > 26 ? item.itemName.slice(0, 26) + '…' : item.itemName;
+    ctx.fillText(name, c.width / 2, 382);
+    ctx.font = 'bold 34px monospace';
+    ctx.fillStyle = '#0f4c81';
+    ctx.fillText(item.itemCode, c.width / 2, 434);
+    ctx.font = '16px Arial, sans-serif';
+    ctx.fillStyle = '#475569';
+    ctx.fillText(state.portal.schoolName, c.width / 2, 474);
+    return c.toDataURL('image/png');
+  }
+
+  async function renderAdminQR() {
+    const res = await apiCall('getAdminInventory', {}, { admin: true });
+    state.adminData.inventory = res.items || [];
+    const activeItems = state.adminData.inventory.filter(i => i.status === 'ACTIVE');
+
+    $('adminContent').innerHTML = `
+      <div class="card">
+        <div class="section-head">
+          <h2>Pengurusan &amp; Cetakan Label QR Code</h2>
+          <div class="btn-row">
+            <button type="button" class="btn btn-outline btn-sm" id="btnQrAll">Pilih Semua</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btnQrNone">Kosongkan</button>
+            <button type="button" class="btn btn-primary btn-sm" id="btnQrPrintSelected">Cetak Label Dipilih (A4)</button>
+          </div>
+        </div>
+        <p class="hint" style="margin-top:0;">QR Code hanya menyimpan <strong>kod unik alatan</strong> (tiada nama guru atau rekod). Mencetak semula QR menggunakan kod kekal yang sama tanpa mencipta rekod baharu.</p>
+        <div class="qr-grid" id="qrGridWrap"></div>
+      </div>
+    `;
+
+    const wrap = $('qrGridWrap');
+    if (activeItems.length === 0) {
+      wrap.innerHTML = '<div class="hint">Tiada alatan aktif. Sila tambah alatan di menu Pengurusan Inventori dahulu.</div>';
+      return;
+    }
+
+    wrap.innerHTML = activeItems.map(it => {
+      const checked = state.adminData.qrSelected.has(it.itemCode) ? 'checked' : '';
+      return `
+        <div class="qr-label-card">
+          <label style="width:100%;display:flex;align-items:center;gap:6px;font-size:0.8rem;cursor:pointer;">
+            <input type="checkbox" data-qr-sel="${esc(it.itemCode)}" ${checked}> Pilih cetak
+          </label>
+          <div class="qr-canvas-box" id="qrb_${esc(it.itemCode)}"><span class="hint">Menjana...</span></div>
+          <div class="qr-label-name">${esc(it.itemName)}</div>
+          <div class="qr-label-code">${esc(it.itemCode)}</div>
+          <div class="btn-row" style="gap:4px;margin-top:4px;justify-content:center;">
+            <button type="button" class="btn btn-outline btn-sm" data-qr-dl="${esc(it.itemCode)}">PNG</button>
+            <button type="button" class="btn btn-primary btn-sm" data-qr-print="${esc(it.itemCode)}">Cetak</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    for (const it of activeItems) {
+      const box = document.getElementById('qrb_' + it.itemCode);
+      if (box && typeof QRCode !== 'undefined') {
+        box.innerHTML = '';
+        new QRCode(box, { text: it.itemCode, width: 138, height: 138, correctLevel: QRCode.CorrectLevel.H });
+      }
+    }
+
+    $('btnQrAll').onclick = () => {
+      activeItems.forEach(i => state.adminData.qrSelected.add(i.itemCode));
+      renderAdminQR();
+    };
+    $('btnQrNone').onclick = () => {
+      state.adminData.qrSelected.clear();
+      renderAdminQR();
+    };
+    $('btnQrPrintSelected').onclick = async () => {
+      const selItems = activeItems.filter(i => state.adminData.qrSelected.has(i.itemCode));
+      if (selItems.length === 0) return showToast('Sila tanda sekurang-kurangnya satu label QR untuk dicetak.', 'err');
+      await printQrLabels(selItems);
+    };
+  }
+
+  async function printQrLabels(items) {
+    showLoading('Menyediakan label QR untuk cetakan...');
+    try {
+      const cards = [];
+      for (const it of items) {
+        const src = await generateQrDataUrl(it.itemCode);
+        cards.push(`
+          <div class="print-qr-card">
+            <img src="${src}" alt="${esc(it.itemCode)}">
+            <div class="print-qr-name">${esc(it.itemName)}</div>
+            <div class="print-qr-code">${esc(it.itemCode)}</div>
+          </div>
+        `);
+      }
+      $('printArea').innerHTML = `<div class="print-qr-grid">${cards.join('')}</div>`;
+      hideLoading();
+      setTimeout(() => window.print(), 200);
+    } catch (err) {
+      hideLoading();
+      showToast(err.message, 'err');
+    }
+  }
+
+  /* --- TAB 8: KAWALAN AKSES PENGIMBAS --- */
+  async function renderAdminScannerControl() {
+    const data = await apiCall('getAdminDashboard', {}, { admin: true });
+    state.scannerAccess = data.scannerAccess;
+    const isOpen = data.scannerAccess === 'OPEN';
+    $('adminContent').innerHTML = `
+      <div class="card">
+        <h3 class="card-title">Kawalan Akses Pengimbas QR Guru</h3>
+        <div class="alert ${isOpen ? 'alert-ok' : 'alert-warn'}">
+          Status semasa di Google Sheets: <strong>${isOpen ? 'BUKA AKSES — Guru boleh mengimbas QR & guna dropdown' : 'TUTUP AKSES — Guru hanya boleh memilih melalui dropdown'}</strong>
+        </div>
+        <p class="hint">Perubahan dikuatkuasakan serta-merta di peringkat pelayan tanpa mengubah kod atau menerbitkan semula portal.</p>
+        <div class="btn-row" style="margin-top:14px;">
+          <button type="button" class="btn btn-success" id="btnScanOpen" ${isOpen ? 'disabled' : ''}>BUKA AKSES</button>
+          <button type="button" class="btn btn-danger" id="btnScanClose" ${!isOpen ? 'disabled' : ''}>TUTUP AKSES</button>
+        </div>
+      </div>
+    `;
+    $('btnScanOpen').onclick = async () => {
+      try {
+        await apiCall('setScannerAccess', { access: 'OPEN' }, { admin: true });
+        state.scannerAccess = 'OPEN';
+        showToast('Akses pengimbas QR dibuka.', 'ok');
+        await renderAdminScannerControl();
+      } catch (err) { showToast(err.message, 'err'); }
+    };
+    $('btnScanClose').onclick = async () => {
+      try {
+        await apiCall('setScannerAccess', { access: 'CLOSED' }, { admin: true });
+        state.scannerAccess = 'CLOSED';
+        showToast('Akses pengimbas QR ditutup.', 'ok');
+        await renderAdminScannerControl();
+      } catch (err) { showToast(err.message, 'err'); }
+    };
+  }
+
+  /* --- TAB 9: TETAPAN IDENTITI PORTAL --- */
+  async function renderAdminIdentity() {
+    const data = await apiCall('getAdminDashboard', {}, { admin: true });
+    const p = data.portal || DEFAULT_PORTAL;
+    state.pendingLogoPayload = null;
+    state.pendingLogoRemoved = false;
+
+    $('adminContent').innerHTML = `
+      <div class="card">
+        <h3 class="card-title">Tetapan Identiti Portal</h3>
+        <div class="form-grid">
+          <div class="field col-span-2"><label>Tajuk Utama Portal</label><input type="text" id="idTitle" value="${esc(p.portalTitle)}"></div>
+          <div class="field col-span-2"><label>Nama Sekolah</label><input type="text" id="idSchool" value="${esc(p.schoolName)}"></div>
+          <div class="field col-span-2"><label>Subtajuk Sekolah</label><input type="text" id="idSubtitle" value="${esc(p.schoolSubtitle)}"></div>
+          <div class="field col-span-2"><label>Penerangan Portal</label><textarea id="idDesc">${esc(p.portalDescription)}</textarea></div>
+          <div class="field"><label>Had Amaran Stok Rendah</label><input type="number" id="idThreshold" min="0" value="${data.lowStockThreshold ?? 2}"></div>
+          <div class="field"><label>Tempoh Sesi Admin (minit)</label><input type="number" id="idTtl" min="15" max="480" value="${data.adminSessionTtlMinutes ?? 120}"></div>
+          <div class="field col-span-2"><label>Catatan Sesi (Pentadbir Sahaja — tidak dipapar di halaman utama)</label><input type="text" id="idSessionNote" value="${esc(data.defaultSessionNote || '')}" placeholder="Pilihan: maklumat dalaman panitia"></div>
+        </div>
+
+        <hr style="border:none;border-top:1px solid var(--border-light);margin:16px 0;">
+        <h3 class="card-title">Logo Rasmi Sekolah (Google Drive Peribadi)</h3>
+        <div class="btn-row" style="margin-bottom:10px;">
+          <input type="file" id="logoFileInput" accept="image/png,image/jpeg,image/webp" style="max-width:300px;">
+          <button type="button" class="btn btn-danger btn-sm" id="btnRemoveLogo">Padam Logo</button>
+        </div>
+        <span class="hint">Format PNG, JPG atau WEBP (maks. 2 MB). Warna dan reka bentuk asal logo dikekalkan sepenuhnya.</span>
+
+        <div id="identityPreviewBox" style="margin-top:14px;border:1px dashed var(--border);border-radius:14px;padding:16px;text-align:center;background:#0f4c81;color:#fff;">
+          <div style="width:80px;height:80px;margin:0 auto 8px;background:#fff;border-radius:12px;padding:5px;display:flex;align-items:center;justify-content:center;">
+            ${p.logoDataUrl ? `<img id="prevLogoImg" src="${p.logoDataUrl}" style="max-width:100%;max-height:100%;object-fit:contain;">` : '<span id="prevLogoImg" style="color:#0f4c81;font-weight:700;font-size:12px;">TIADA LOGO</span>'}
+          </div>
+          <div id="prevTitle" style="font-weight:800;font-size:1.15rem;">${esc(p.portalTitle)}</div>
+          <div id="prevSchool" style="font-weight:700;font-size:0.95rem;">${esc(p.schoolName)}</div>
+          <div id="prevSub" style="font-size:0.8rem;opacity:0.92;">${esc(p.schoolSubtitle)}</div>
+          <div id="prevDesc" style="font-size:0.8rem;opacity:0.85;margin-top:4px;">${esc(p.portalDescription)}</div>
+        </div>
+
+        <div class="btn-row" style="margin-top:16px;">
+          <button type="button" class="btn btn-outline" id="btnIdPreview">Pratonton</button>
+          <button type="button" class="btn btn-primary" id="btnIdSave">Simpan Perubahan</button>
+          <button type="button" class="btn btn-outline" id="btnIdCancel">Batal</button>
+          <button type="button" class="btn btn-danger" id="btnIdReset">Pulihkan Tetapan Asal</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">Tukar Kata Laluan Ketua Panitia</h3>
+        <form id="frmChangePwd" class="form-grid">
+          <div class="field"><label>Kata Laluan Semasa</label><input type="password" id="pwdCurrent" required></div>
+          <div class="field"><label>Kata Laluan Baharu (min. 8 aksara)</label><input type="password" id="pwdNew" minlength="8" required></div>
+          <div class="col-span-2"><button type="submit" class="btn btn-primary">Kemas Kini Kata Laluan</button></div>
+        </form>
+      </div>
+    `;
+
+    const refreshPreview = () => {
+      $('prevTitle').textContent = $('idTitle').value;
+      $('prevSchool').textContent = $('idSchool').value;
+      $('prevSub').textContent = $('idSubtitle').value;
+      $('prevDesc').textContent = $('idDesc').value;
+      const box = $('identityPreviewBox').firstElementChild;
+      if (state.pendingLogoRemoved) {
+        box.innerHTML = '<span style="color:#0f4c81;font-weight:700;font-size:12px;">TIADA LOGO</span>';
+      } else if (state.pendingLogoPayload) {
+        box.innerHTML = `<img src="${state.pendingLogoPayload.dataUrl}" style="max-width:100%;max-height:100%;object-fit:contain;">`;
+      } else if (p.logoDataUrl) {
+        box.innerHTML = `<img src="${p.logoDataUrl}" style="max-width:100%;max-height:100%;object-fit:contain;">`;
+      }
+    };
+
+    $('logoFileInput').onchange = async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      if (!['image/png', 'image/jpeg', 'image/webp'].includes(file.type)) {
+        showToast('Sila pilih fail gambar PNG, JPG atau WEBP sahaja.', 'err');
+        return;
+      }
+      if (file.size > 2 * 1024 * 1024) {
+        showToast('Saiz fail melebihi had maksimum 2 MB.', 'err');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        state.pendingLogoPayload = { mimeType: file.type, dataUrl: reader.result, base64Data: reader.result };
+        state.pendingLogoRemoved = false;
+        refreshPreview();
+        showToast('Logo dipilih. Tekan Simpan Perubahan untuk memuat naik.', 'info');
+      };
+      reader.readAsDataURL(file);
+    };
+
+    $('btnRemoveLogo').onclick = () => {
+      state.pendingLogoPayload = null;
+      state.pendingLogoRemoved = true;
+      $('logoFileInput').value = '';
+      refreshPreview();
+    };
+    $('btnIdPreview').onclick = refreshPreview;
+    $('btnIdCancel').onclick = renderAdminIdentity;
+    $('btnIdSave').onclick = async () => {
+      try {
+        const saved = await apiCall('savePortalIdentity', {
+          portalTitle: $('idTitle').value.trim(),
+          schoolName: $('idSchool').value.trim(),
+          schoolSubtitle: $('idSubtitle').value.trim(),
+          portalDescription: $('idDesc').value.trim(),
+          lowStockThreshold: Number($('idThreshold').value || 2),
+          adminSessionTtlMinutes: Number($('idTtl').value || 120),
+          defaultSessionNote: $('idSessionNote').value.trim()
+        }, { admin: true, loadingText: 'Menyimpan identiti portal...' });
+
+        let latestPortal = saved.portal;
+        if (state.pendingLogoRemoved) {
+          await apiCall('deletePortalLogo', {}, { admin: true, loadingText: 'Memadam logo...' });
+          latestPortal.logoDataUrl = '';
+          latestPortal.hasLogo = false;
+        } else if (state.pendingLogoPayload) {
+          const up = await apiCall('uploadPortalLogo', {
+            mimeType: state.pendingLogoPayload.mimeType,
+            base64Data: state.pendingLogoPayload.base64Data
+          }, { admin: true, loadingText: 'Memuat naik logo ke Google Drive...' });
+          latestPortal.logoDataUrl = up.logoDataUrl;
+          latestPortal.hasLogo = true;
+        }
+        applyPortalIdentity(latestPortal);
+        showToast('Identiti portal berjaya disimpan.', 'ok');
+        await renderAdminIdentity();
+      } catch (err) { showToast(err.message, 'err'); }
+    };
+    $('btnIdReset').onclick = async () => {
+      if (!confirm('Pulihkan tajuk, nama sekolah, subtajuk, penerangan dan padam logo kepada tetapan asal?')) return;
+      try {
+        const res = await apiCall('resetPortalIdentity', {}, { admin: true });
+        applyPortalIdentity(res.portal);
+        showToast('Identiti asal dipulihkan.', 'ok');
+        await renderAdminIdentity();
+      } catch (err) { showToast(err.message, 'err'); }
+    };
+    $('frmChangePwd').onsubmit = async (e) => {
+      e.preventDefault();
+      try {
+        await apiCall('changeAdminPassword', {
+          currentPassword: $('pwdCurrent').value,
+          newPassword: $('pwdNew').value
+        }, { admin: true });
+        $('pwdCurrent').value = '';
+        $('pwdNew').value = '';
+        showToast('Kata laluan pentadbir berjaya ditukar.', 'ok');
+      } catch (err) { showToast(err.message, 'err'); }
+    };
+  }
+
+  /* --- TAB 10: LOG PERUBAHAN --- */
+  async function renderAdminLogs() {
+    const res = await apiCall('getAdminAuditLogs', { limit: 250 }, { admin: true });
+    state.adminData.logs = res.logs || [];
+    $('adminContent').innerHTML = `
+      <div class="card">
+        <div class="section-head">
+          <h2>Log Perubahan (AuditLog)</h2>
+          <input type="search" id="logSearch" placeholder="Cari tindakan / pelaku / ID..." style="max-width:260px;">
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Masa</th><th>Pelaku</th><th>Tindakan</th><th>Entiti</th><th>Butiran</th></tr></thead>
+            <tbody id="logTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    `;
+    const draw = () => {
+      const q = $('logSearch').value.trim().toLowerCase();
+      const rows = state.adminData.logs.filter(l => !q || (l.actor + ' ' + l.actionType + ' ' + l.entityId + ' ' + l.details).toLowerCase().includes(q));
+      $('logTbody').innerHTML = rows.length === 0
+        ? '<tr><td colspan="5" style="text-align:center;color:#64748b;">Tiada log ditemui.</td></tr>'
+        : rows.map(l => `
+          <tr>
+            <td style="white-space:nowrap;">${esc(l.timestamp)}</td>
+            <td>${esc(l.actor)}</td>
+            <td><span class="badge b-gray">${esc(l.actionType)}</span></td>
+            <td>${esc(l.entityType)} ${esc(l.entityId)}</td>
+            <td class="hint">${esc(l.details)}</td>
+          </tr>
+        `).join('');
+    };
+    draw();
+    $('logSearch').oninput = draw;
+  }
+
+  /* --- TAB 11: LAPORAN --- */
+  async function renderAdminReports() {
+    const [tRes, rep] = await Promise.all([
+      apiCall('getAdminTeachers', {}, { admin: true, loading: false }),
+      apiCall('getAdminReports', {}, { admin: true })
+    ]);
+    state.adminData.teachers = tRes.teachers || [];
+    state.adminData.reports = rep;
+
+    $('adminContent').innerHTML = `
+      <div class="card">
+        <div class="section-head">
+          <h2>Laporan Inventori &amp; Transaksi</h2>
+          <div class="btn-row">
+            <button type="button" class="btn btn-outline btn-sm" id="btnRepCsv">Eksport CSV</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btnRepPrint">Cetak</button>
+          </div>
+        </div>
+        <div class="form-grid-3" style="margin-bottom:12px;">
+          <div class="field"><label>Dari Tarikh</label><input type="date" id="repFrom"></div>
+          <div class="field"><label>Hingga Tarikh</label><input type="date" id="repTo"></div>
+          <div class="field"><label>Guru</label>
+            <select id="repTeacher"><option value="">Semua Guru</option>${state.adminData.teachers.map(t => `<option value="${esc(t.teacherId)}">${esc(t.teacherName)}</option>`).join('')}</select>
+          </div>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" id="btnRepApply" style="margin-bottom:12px;">Jana Semula Laporan</button>
+
+        <div class="sub-tabs">
+          <button type="button" class="sub-tab active" data-rep-tab="teacher">Mengikut Guru</button>
+          <button type="button" class="sub-tab" data-rep-tab="item">Mengikut Alatan</button>
+          <button type="button" class="sub-tab" data-rep-tab="date">Mengikut Tarikh</button>
+          <button type="button" class="sub-tab" data-rep-tab="dmg">Rosak &amp; Hilang</button>
+        </div>
+        <div class="table-wrap" id="repTableWrap"></div>
+      </div>
+    `;
+
+    const drawTable = () => {
+      const r = state.adminData.reports;
+      const t = state.adminData.reportTab;
+      document.querySelectorAll('[data-rep-tab]').forEach(b => b.classList.toggle('active', b.dataset.repTab === t));
+      let html = '';
+      if (t === 'teacher') {
+        html = `<table><thead><tr><th>Guru</th><th class="num">Baris Pinjam</th><th class="num">Unit Pinjam</th><th class="num">Dipulang</th><th class="num">Baki</th><th class="num">Rosak</th><th class="num">Hilang</th></tr></thead><tbody>` +
+          (r.byTeacher.length ? r.byTeacher.map(x => `<tr><td><strong>${esc(x.teacherName)}</strong></td><td class="num">${x.loanLines}</td><td class="num">${x.qtyBorrowed}</td><td class="num">${x.qtyReturned}</td><td class="num">${x.qtyOutstanding}</td><td class="num">${x.qtyDamaged}</td><td class="num">${x.qtyLost}</td></tr>`).join('') : '<tr><td colspan="7" style="text-align:center;">Tiada data.</td></tr>') + '</tbody></table>';
+      } else if (t === 'item') {
+        html = `<table><thead><tr><th>Kod</th><th>Nama Alatan</th><th>Kategori</th><th class="num">Dipinjam</th><th class="num">Pulang Baik</th><th class="num">Rosak</th><th class="num">Hilang</th><th class="num">Sedia Kini</th></tr></thead><tbody>` +
+          (r.byItem.length ? r.byItem.map(x => `<tr><td><strong>${esc(x.itemCode)}</strong></td><td>${esc(x.itemName)}</td><td>${esc(x.category)}</td><td class="num">${x.qtyBorrowed}</td><td class="num">${x.qtyReturnedGood}</td><td class="num">${x.qtyReturnedDamaged}</td><td class="num">${x.qtyReturnedLost}</td><td class="num">${x.currentAvailable}</td></tr>`).join('') : '<tr><td colspan="8" style="text-align:center;">Tiada data.</td></tr>') + '</tbody></table>';
+      } else if (t === 'date') {
+        html = `<table><thead><tr><th>Tarikh</th><th class="num">Unit Dipinjam</th><th class="num">Pulang Baik</th><th class="num">Rosak</th><th class="num">Hilang</th></tr></thead><tbody>` +
+          (r.byDate.length ? r.byDate.map(x => `<tr><td><strong>${esc(x.date)}</strong></td><td class="num">${x.qtyBorrowed}</td><td class="num">${x.qtyReturnedGood}</td><td class="num">${x.qtyReturnedDamaged}</td><td class="num">${x.qtyReturnedLost}</td></tr>`).join('') : '<tr><td colspan="5" style="text-align:center;">Tiada data.</td></tr>') + '</tbody></table>';
+      } else {
+        html = `<table><thead><tr><th>Tarikh</th><th>Guru</th><th>Kod &amp; Alatan</th><th class="num">Qty</th><th>Keadaan</th><th>Catatan</th></tr></thead><tbody>` +
+          (r.damagedLostRecords.length ? r.damagedLostRecords.map(x => `<tr><td>${esc(x.date)}</td><td>${esc(x.teacherName)}</td><td>${esc(x.itemName)} (${esc(x.itemCode)})</td><td class="num">${x.qty}</td><td><span class="badge b-red">${esc(x.condition)}</span></td><td>${esc(x.notes || '-')}</td></tr>`).join('') : '<tr><td colspan="6" style="text-align:center;">Tiada rekod rosak/hilang.</td></tr>') + '</tbody></table>';
+      }
+      $('repTableWrap').innerHTML = html;
+    };
+    drawTable();
+
+    document.querySelectorAll('[data-rep-tab]').forEach(b => {
+      b.onclick = () => { state.adminData.reportTab = b.dataset.repTab; drawTable(); };
+    });
+    $('btnRepApply').onclick = async () => {
+      try {
+        state.adminData.reports = await apiCall('getAdminReports', {
+          dateFrom: $('repFrom').value, dateTo: $('repTo').value, teacherId: $('repTeacher').value
+        }, { admin: true });
+        drawTable();
+      } catch (err) { showToast(err.message, 'err'); }
+    };
+    const getReportExportData = () => {
+      const r = state.adminData.reports;
+      const t = state.adminData.reportTab;
+      if (t === 'teacher') return ['Laporan Mengikut Guru', ['Guru', 'Baris', 'Pinjam', 'Pulang', 'Baki', 'Rosak', 'Hilang'], r.byTeacher.map(x => [x.teacherName, x.loanLines, x.qtyBorrowed, x.qtyReturned, x.qtyOutstanding, x.qtyDamaged, x.qtyLost])];
+      if (t === 'item') return ['Laporan Mengikut Alatan', ['Kod', 'Alatan', 'Kategori', 'Pinjam', 'Baik', 'Rosak', 'Hilang', 'Sedia Kini'], r.byItem.map(x => [x.itemCode, x.itemName, x.category, x.qtyBorrowed, x.qtyReturnedGood, x.qtyReturnedDamaged, x.qtyReturnedLost, x.currentAvailable])];
+      if (t === 'date') return ['Laporan Mengikut Tarikh', ['Tarikh', 'Unit Pinjam', 'Baik', 'Rosak', 'Hilang'], r.byDate.map(x => [x.date, x.qtyBorrowed, x.qtyReturnedGood, x.qtyReturnedDamaged, x.qtyReturnedLost])];
+      return ['Laporan Rosak dan Hilang', ['Tarikh', 'Masa', 'Guru', 'Kod', 'Alatan', 'Qty', 'Keadaan', 'Catatan'], r.damagedLostRecords.map(x => [x.date, x.time, x.teacherName, x.itemCode, x.itemName, x.qty, x.condition, x.notes])];
+    };
+    $('btnRepCsv').onclick = () => {
+      const [title, headers, rows] = getReportExportData();
+      downloadCsv(title.toLowerCase().replace(/\s+/g, '_') + '.csv', headers, rows);
+    };
+    $('btnRepPrint').onclick = () => {
+      const [title, headers, rows] = getReportExportData();
+      printHtmlReport(title, headers, rows);
+    };
+  }
+
+  /* =====================================================================
+   * 6. EKSPORT CSV & CETAKAN LAPORAN
+   * ===================================================================== */
+  function csvCell(v) {
+    let s = String(v === undefined || v === null ? '' : v);
+    if (/^[=+\-@]/.test(s)) s = "'" + s;
+    return '"' + s.replace(/"/g, '""') + '"';
+  }
+  function downloadCsv(filename, headers, rows) {
+    const lines = [headers.map(csvCell).join(','), ...rows.map(r => r.map(csvCell).join(','))];
+    const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+  }
+  function printHtmlReport(title, headers, rows) {
+    const nowStr = `${todayLocal()} ${nowTimeLocal()}`;
+    $('printArea').innerHTML = `
+      <div class="print-report">
+        <h2>${esc(state.portal.portalTitle)} — ${esc(title)}</h2>
+        <p>${esc(state.portal.schoolName)} · Dicetak pada: ${esc(nowStr)}</p>
+        <table>
+          <thead><tr>${headers.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead>
+          <tbody>${rows.length ? rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('') : `<tr><td colspan="${headers.length}" style="text-align:center;">Tiada rekod.</td></tr>`}</tbody>
+        </table>
+      </div>
+    `;
+    setTimeout(() => window.print(), 150);
+  }
+
+  /* =====================================================================
+   * 7. PENGIKAT ACARA (EVENT DELEGATION)
+   * ===================================================================== */
+  function bindEvents() {
+    $('btnNavLoan').onclick = openLoanView;
+    $('btnNavReturn').onclick = openReturnView;
+    $('btnNavStock').onclick = openStockView;
+    $('btnNavAdmin').onclick = openAdminEntry;
+    document.querySelectorAll('[data-go-home]').forEach(btn => {
+      btn.onclick = () => showView('home');
+    });
+
+    // Peminjaman
+    $('loanYear').onchange = updateClassDropdown;
+    $('tabMethodQR').onclick = () => setLoanMethod('QR');
+    $('tabMethodDropdown').onclick = () => setLoanMethod('DROPDOWN');
+    $('btnStartScan').onclick = () => startScanner();
+    $('btnStopScan').onclick = stopScanner;
+    $('cameraSelect').onchange = (e) => startScanner(e.target.value);
+    $('loanItemDropdown').onchange = (e) => {
+      const code = e.target.value;
+      if (!code) { clearSelectedItem(); return; }
+      const item = state.inventory.find(i => i.itemCode === code);
+      if (item) setSelectedItem(item, 'DROPDOWN');
+    };
+    $('btnAddItemToCart').onclick = addItemToCart;
+    $('btnClearSelectedItem').onclick = clearSelectedItem;
+    $('loanCartList').onclick = (e) => {
+      const btn = e.target.closest('[data-remove-cart]');
+      if (!btn) return;
+      state.loanCart.splice(Number(btn.dataset.removeCart), 1);
+      renderLoanCart();
+    };
+    $('btnSubmitLoan').onclick = submitLoan;
+    $('btnCancelLoan').onclick = () => {
+      resetLoanForm(true);
+      showBanner('loanStatusBanner', '');
+      showToast('Borang peminjaman dikosongkan.', 'info');
+    };
+
+    // Pemulangan
+    $('returnTeacher').onchange = (e) => loadTeacherActiveLoans(e.target.value);
+    $('returnLoansContainer').addEventListener('change', (e) => {
+      const chk = e.target.closest('[data-ret-check]');
+      if (chk) {
+        const id = chk.dataset.retCheck;
+        const item = state.returnActiveItems.find(x => x.loanItemId === id);
+        if (chk.checked && item) state.returnSplits[id] = [{ qty: item.qtyOutstanding, condition: 'Baik' }];
+        else delete state.returnSplits[id];
+        renderReturnLoans();
+        return;
+      }
+      const qEl = e.target.closest('[data-ret-qty]');
+      if (qEl) {
+        const arr = state.returnSplits[qEl.dataset.retQty];
+        if (arr && arr[qEl.dataset.retIdx]) {
+          arr[qEl.dataset.retIdx].qty = Math.max(1, Math.floor(Number(qEl.value || 1)));
+          renderReturnLoans();
+        }
+        return;
+      }
+      const cEl = e.target.closest('[data-ret-cond]');
+      if (cEl) {
+        const arr = state.returnSplits[cEl.dataset.retCond];
+        if (arr && arr[cEl.dataset.retIdx]) arr[cEl.dataset.retIdx].condition = cEl.value;
+      }
+    });
+    $('returnLoansContainer').addEventListener('click', (e) => {
+      const addBtn = e.target.closest('[data-ret-add-split]');
+      if (addBtn) {
+        const id = addBtn.dataset.retAddSplit;
+        const item = state.returnActiveItems.find(x => x.loanItemId === id);
+        const arr = state.returnSplits[id] || [];
+        const used = arr.reduce((a, s) => a + Number(s.qty || 0), 0);
+        const rem = Math.max(1, (item ? item.qtyOutstanding : 1) - used);
+        arr.push({ qty: rem, condition: 'Rosak' });
+        state.returnSplits[id] = arr;
+        renderReturnLoans();
+        return;
+      }
+      const delBtn = e.target.closest('[data-ret-del-split]');
+      if (delBtn) {
+        const id = delBtn.dataset.retDelSplit;
+        const arr = state.returnSplits[id] || [];
+        arr.splice(Number(delBtn.dataset.retIdx), 1);
+        if (arr.length === 0) delete state.returnSplits[id];
+        renderReturnLoans();
+      }
+    });
+    $('btnSubmitReturn').onclick = submitReturn;
+    $('btnCancelReturn').onclick = () => {
+      $('returnTeacher').value = '';
+      state.returnActiveItems = [];
+      state.returnSplits = {};
+      $('returnLoansContainer').innerHTML = '<div class="hint">Sila pilih Nama Guru di atas untuk mencari peminjaman aktif.</div>';
+      showBanner('returnStatusBanner', '');
+    };
+
+    // Semak Stok
+    $('stockSearch').oninput = renderPublicStockTable;
+    $('stockCategory').onchange = renderPublicStockTable;
+    $('btnRefreshStock').onclick = refreshPublicStock;
+
+    // Admin Login & Menu
+    $('adminLoginForm').onsubmit = handleAdminLoginSubmit;
+    $('btnAdminLogout').onclick = doAdminLogout;
+    document.querySelectorAll('.admin-nav-btn[data-admin-tab]').forEach(btn => {
+      btn.onclick = () => switchAdminTab(btn.dataset.adminTab);
+    });
+
+    // Event delegation dalam Admin Content
+    $('adminContent').addEventListener('click', async (e) => {
+      const edInv = e.target.closest('[data-inv-edit]');
+      if (edInv) return openEditInvModal(edInv.dataset.invEdit);
+
+      const addStk = e.target.closest('[data-inv-addstock]');
+      if (addStk) return openAddStockModal(addStk.dataset.invAddstock);
+
+      const qrJump = e.target.closest('[data-inv-qr]');
+      if (qrJump) {
+        state.adminData.qrSelected.add(qrJump.dataset.invQr);
+        return switchAdminTab('qr');
+      }
+
+      const togInv = e.target.closest('[data-inv-toggle]');
+      if (togInv) {
+        const next = togInv.dataset.nextStatus;
+        try {
+          await apiCall('setInventoryStatus', { itemCode: togInv.dataset.invToggle, status: next }, { admin: true });
+          showToast('Status alatan dikemas kini.', 'ok');
+          await renderAdminInventory();
+        } catch (err) { showToast(err.message, 'err'); }
+        return;
+      }
+
+      const edT = e.target.closest('[data-t-edit]');
+      if (edT) return openEditTeacherModal(edT.dataset.tEdit);
+      const togT = e.target.closest('[data-t-toggle]');
+      if (togT) {
+        try {
+          await apiCall('updateTeacher', { teacherId: togT.dataset.tToggle, status: togT.dataset.nextStatus }, { admin: true });
+          showToast('Status guru dikemas kini.', 'ok');
+          await renderAdminTeachers();
+        } catch (err) { showToast(err.message, 'err'); }
+        return;
+      }
+
+      const edC = e.target.closest('[data-c-edit]');
+      if (edC) return openEditClassModal(edC.dataset.cEdit);
+      const togC = e.target.closest('[data-c-toggle]');
+      if (togC) {
+        try {
+          await apiCall('updateClass', { classId: togC.dataset.cToggle, status: togC.dataset.nextStatus }, { admin: true });
+          showToast('Status kelas dikemas kini.', 'ok');
+          await renderAdminClasses();
+        } catch (err) { showToast(err.message, 'err'); }
+        return;
+      }
+
+      const qrDl = e.target.closest('[data-qr-dl]');
+      if (qrDl) {
+        const it = state.adminData.inventory.find(x => x.itemCode === qrDl.dataset.qrDl);
+        if (!it) return;
+        try {
+          const url = await buildLabelPngDataUrl(it);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `QR-${it.itemCode}.png`;
+          a.click();
+        } catch (err) { showToast(err.message, 'err'); }
+        return;
+      }
+      const qrPr = e.target.closest('[data-qr-print]');
+      if (qrPr) {
+        const it = state.adminData.inventory.find(x => x.itemCode === qrPr.dataset.qrPrint);
+        if (it) await printQrLabels([it]);
+      }
+    });
+
+    $('adminContent').addEventListener('change', (e) => {
+      const qrChk = e.target.closest('[data-qr-sel]');
+      if (qrChk) {
+        if (qrChk.checked) state.adminData.qrSelected.add(qrChk.dataset.qrSel);
+        else state.adminData.qrSelected.delete(qrChk.dataset.qrSel);
+      }
+    });
+
+    $('btnCloseModal').onclick = closeModal;
+    $('modalBackdrop').onclick = (e) => { if (e.target === $('modalBackdrop')) closeModal(); };
+    document.addEventListener('visibilitychange', () => { if (document.hidden) stopScanner(); });
+    window.addEventListener('pagehide', stopScanner);
+    window.addEventListener('beforeunload', stopScanner);
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    bindEvents();
+    loadBootstrap(false);
+  });
+})();
+</script>
+</body>
+</html>
